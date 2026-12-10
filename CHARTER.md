@@ -28,6 +28,41 @@ Each change applies identically to every solver. None changes which solver wins.
 | 2026-11-05 | Added a confidence map and alarm (`confidence.py`), after the benchmark. | New output, not a change to any solver or metric. The rule (hide each trusted match, predict it from the others; alarm if the mean miss exceeds a threshold or fewer than 5 matches are trusted) was written before the validation sweep. The threshold was then chosen on even-numbered patients only (it came out at 3 mm, the same as the "bad map" line) and tested on odd-numbered patients. A worst-miss variant was compared on the calibration patients only and gave the same test accuracy, so the pre-written mean rule was kept. |
 | 2026-11-05 | The 3D view caps on-screen movement at 30 mm after the ×2 exaggeration. | Display only. Metrics are computed on the uncapped warp in patient space. The UI states the cap. |
 
+## Amendment A: soft-consistency QUBO vs RANSAC (pre-registered 2026-12-10, before any test-patient run)
+
+**Why:** on the original benchmark, RANSAC beat exact max clique by 0.17 ± 0.12 mm. A diagnosis on the existing runs (no new formulation involved) showed the gap is **recall, not precision**:
+- exact clique keeps 95.2% of true matches, RANSAC 99.4%;
+- precision is 0.988 vs 0.995;
+- the hard pairwise rule drops a true match whenever one of its distances stretches past tolerance.
+
+**Design was done on calibration patients only (even case numbers).** All exploration used those 11 patients. No odd-numbered patient was run with any new formulation before this amendment was committed.
+
+**Formulation (fixed):** E(x) = −Σ wᵢxᵢ + Σ_{i<j} cᵢⱼxᵢxⱼ, with w unchanged (1 + 0.05·score), P = 2·max(w).
+- Distance violation v = |d_MRI − d_US| / (2.5 + 0.03·d_MRI). This is the original tolerance, unchanged.
+- Displacement violation u = ‖Δᵢ − Δⱼ‖ / (3.0 + 0.065·d_MRI), with Δ = US − MRI. The tolerance is the 95th-percentile line of true-pair displacement differences on calibration patients. That was measured from expert landmarks plus the simulator's 0.5 mm jitter only, with no decoys and no solver.
+- For each violation z ∈ {v, u}, the pair is charged: 0 if z ≤ 1, then γ·(z − 1) if z ≤ 2, then P. Here γ = 0.5. Same-landmark pairs are always charged P.
+- Variants reported: **soft** (distance only) and **soft+disp** (both). Each is solved exactly (MILP, scipy/HiGHS).
+- These are ordinary QUBOs, so every quantum solver can run them unchanged. A hard clique cannot express graded penalties, which is the point.
+
+**Baselines:**
+- exact max clique (original);
+- RANSAC (500 iterations, original);
+- **RANSAC-adaptive:** iterations N = ⌈log 0.01 / log(1 − k⁻³)⌉, i.e. 99% confidence of drawing one all-inlier 3-sample when 1 in k candidates is true. This is the fair, standard RANSAC budget. Without it, RANSAC collapses at large k for budget reasons alone.
+
+**Test sweep (odd case numbers, 11 patients):**
+- k ∈ {2, 3, 5, 10} candidates per landmark;
+- outlier rate ∈ {0.2, 0.4};
+- n_used ∈ {4, 6, 8}, with {6, 8} only for k ≥ 5;
+- seeds {0, 1, 2}.
+
+**Endpoints:**
+- **Primary:** paired held-out TRE difference **soft+disp − RANSAC-adaptive**, pooled over all test instances, with a 95% bootstrap CI.
+  - "Beats RANSAC" if the CI's upper end is below 0.
+  - "Ties" if the CI spans 0.
+  - "Loses" if the lower end is above 0.
+- **Secondary:** the same difference broken down by k; soft vs exact clique; recall and precision; the oracle (true matches only) as the ceiling.
+- Every result is reported whatever it shows.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).
