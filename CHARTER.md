@@ -35,7 +35,7 @@ Each change applies identically to every solver. None changes which solver wins.
 - precision is 0.988 vs 0.995;
 - the hard pairwise rule drops a true match whenever one of its distances stretches past tolerance.
 
-**Design was done on calibration patients only (even case numbers).** All exploration used those 11 patients. No odd-numbered patient was run with any new formulation before this amendment was committed.
+**Design was done on calibration patients only (even case numbers).** All exploration used those 10 patients. No odd-numbered patient was run with any new formulation before this amendment was committed.
 
 **Formulation (fixed):** E(x) = −Σ wᵢxᵢ + Σ_{i<j} cᵢⱼxᵢxⱼ, with w unchanged (1 + 0.05·score), P = 2·max(w).
 - Distance violation v = |d_MRI − d_US| / (2.5 + 0.03·d_MRI). This is the original tolerance, unchanged.
@@ -49,7 +49,7 @@ Each change applies identically to every solver. None changes which solver wins.
 - RANSAC (500 iterations, original);
 - **RANSAC-adaptive:** iterations N = ⌈log 0.01 / log(1 − k⁻³)⌉, i.e. 99% confidence of drawing one all-inlier 3-sample when 1 in k candidates is true. This is the fair, standard RANSAC budget. Without it, RANSAC collapses at large k for budget reasons alone.
 
-**Test sweep (odd case numbers, 11 patients):**
+**Test sweep (odd case numbers, 12 patients):**
 - k ∈ {2, 3, 5, 10} candidates per landmark;
 - outlier rate ∈ {0.2, 0.4};
 - n_used ∈ {4, 6, 8}, with {6, 8} only for k ≥ 5;
@@ -62,6 +62,40 @@ Each change applies identically to every solver. None changes which solver wins.
   - "Loses" if the lower end is above 0.
 - **Secondary:** the same difference broken down by k; soft vs exact clique; recall and precision; the oracle (true matches only) as the ceiling.
 - Every result is reported whatever it shows.
+- *Correction, 2026-12-10:* the split was first written as 11 and 11 patients. It is 10 calibration (even) and 12 test (odd) of the 22 RESECT cases. The rule (even vs odd) is unchanged.
+
+### Result of Amendment A (2026-12-10, test patients)
+
+Run with `python scripts/run_soft.py`. Files: `results/soft/test_summary.json`, `results/soft/test_runs.csv`.
+
+**Primary endpoint: soft+disp beats RANSAC-adaptive.**
+- Paired held-out TRE difference **−0.078 mm**, 95% CI [−0.136, −0.034] over 720 instances.
+- Patient-clustered bootstrap: CI [−0.146, −0.029].
+- Better on average for 10 of 12 test patients.
+
+| Mean held-out TRE (mm) | naive | exact clique | RANSAC | RANSAC-adaptive | soft | **soft+disp** | oracle |
+|---|---|---|---|---|---|---|---|
+| All test instances | 8.85 | 2.23 | 2.44 | 2.17 | 2.16 | **2.09** | 1.91 |
+| Gap to oracle | 6.94 | 0.32 | 0.53 | 0.26 | 0.26 | **0.18** | 0 |
+| Recall of true matches | 0.71 | 0.96 | 0.92 | 0.98 | 0.99 | **0.99** | 1 |
+
+By k, soft+disp minus RANSAC-adaptive:
+
+| k | Difference | 95% CI | Verdict |
+|---|---|---|---|
+| 2 | −0.006 | [−0.022, 0.007] | ties |
+| 3 | −0.035 | [−0.063, −0.011] | beats |
+| 5 | −0.191 | [−0.436, −0.030] | beats |
+| 10 | −0.138 | [−0.273, −0.021] | beats |
+
+With the old fixed 500-iteration budget, RANSAC falls to 3.55 mm at k = 10.
+
+**Calibration patients** (where the design was chosen, shown for transparency): −0.036 mm, CI [−0.076, −0.003]. The effect is larger on the held-out test patients, so overfitting to the calibration patients does not explain it.
+
+**What this does and does not show:**
+- Soft+disp closes about 30% of RANSAC-adaptive's remaining gap to the oracle.
+- It is still a simulated-matcher study: candidates are generated around real expert landmarks.
+- Wins are largest when each landmark has many candidates, as a real descriptor matcher produces. That is also where QUBOs get large: k = 10 with 8 landmarks gives 80 variables.
 
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.

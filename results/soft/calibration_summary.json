@@ -1,0 +1,250 @@
+{
+  "split": "calibration",
+  "patients": [
+    "Case2",
+    "Case4",
+    "Case6",
+    "Case8",
+    "Case12",
+    "Case14",
+    "Case16",
+    "Case18",
+    "Case24",
+    "Case26"
+  ],
+  "instances": 600,
+  "primary": {
+    "comparison": "soft_disp - ransac_adaptive",
+    "mean_diff_mm": -0.036,
+    "ci95": [
+      -0.076,
+      -0.003
+    ],
+    "n": 600,
+    "verdict": "beats"
+  },
+  "mean_tre": {
+    "naive": 8.281,
+    "exact": 1.957,
+    "ransac": 2.28,
+    "ransac_adaptive": 1.953,
+    "soft": 1.978,
+    "soft_disp": 1.917,
+    "oracle": 1.732
+  },
+  "recall": {
+    "naive": 0.71,
+    "exact": 0.966,
+    "ransac": 0.927,
+    "ransac_adaptive": 0.988,
+    "soft": 0.991,
+    "soft_disp": 0.992
+  },
+  "precision": {
+    "naive": 0.71,
+    "exact": 0.991,
+    "ransac": 0.949,
+    "ransac_adaptive": 0.992,
+    "soft": 0.991,
+    "soft_disp": 0.996
+  },
+  "by_k": {
+    "2": {
+      "soft_disp-ransac_adaptive": {
+        "mean_diff_mm": 0.014,
+        "ci95": [
+          -0.019,
+          0.049
+        ],
+        "n": 180,
+        "verdict": "ties"
+      },
+      "soft_disp-ransac": {
+        "mean_diff_mm": 0.014,
+        "ci95": [
+          -0.019,
+          0.049
+        ],
+        "n": 180,
+        "verdict": "ties"
+      },
+      "soft-exact": {
+        "mean_diff_mm": -0.069,
+        "ci95": [
+          -0.145,
+          0.001
+        ],
+        "n": 180,
+        "verdict": "ties"
+      },
+      "mean_tre": {
+        "naive": 5.419,
+        "exact": 1.988,
+        "ransac": 1.894,
+        "ransac_adaptive": 1.894,
+        "soft": 1.919,
+        "soft_disp": 1.908,
+        "oracle": 1.719
+      }
+    },
+    "3": {
+      "soft_disp-ransac_adaptive": {
+        "mean_diff_mm": 0.005,
+        "ci95": [
+          -0.008,
+          0.022
+        ],
+        "n": 180,
+        "verdict": "ties"
+      },
+      "soft_disp-ransac": {
+        "mean_diff_mm": 0.005,
+        "ci95": [
+          -0.008,
+          0.022
+        ],
+        "n": 180,
+        "verdict": "ties"
+      },
+      "soft-exact": {
+        "mean_diff_mm": -0.014,
+        "ci95": [
+          -0.046,
+          0.013
+        ],
+        "n": 180,
+        "verdict": "ties"
+      },
+      "mean_tre": {
+        "naive": 7.847,
+        "exact": 1.857,
+        "ransac": 1.82,
+        "ransac_adaptive": 1.82,
+        "soft": 1.843,
+        "soft_disp": 1.825,
+        "oracle": 1.719
+      }
+    },
+    "5": {
+      "soft_disp-ransac_adaptive": {
+        "mean_diff_mm": -0.121,
+        "ci95": [
+          -0.293,
+          0.005
+        ],
+        "n": 120,
+        "verdict": "ties"
+      },
+      "soft_disp-ransac": {
+        "mean_diff_mm": -0.138,
+        "ci95": [
+          -0.316,
+          -0.01
+        ],
+        "n": 120,
+        "verdict": "beats"
+      },
+      "soft-exact": {
+        "mean_diff_mm": 0.045,
+        "ci95": [
+          -0.044,
+          0.156
+        ],
+        "n": 120,
+        "verdict": "ties"
+      },
+      "mean_tre": {
+        "naive": 10.146,
+        "exact": 2.012,
+        "ransac": 2.167,
+        "ransac_adaptive": 2.151,
+        "soft": 2.057,
+        "soft_disp": 2.029,
+        "oracle": 1.753
+      }
+    },
+    "10": {
+      "soft_disp-ransac_adaptive": {
+        "mean_diff_mm": -0.088,
+        "ci95": [
+          -0.161,
+          -0.031
+        ],
+        "n": 120,
+        "verdict": "beats"
+      },
+      "soft_disp-ransac": {
+        "mean_diff_mm": -1.704,
+        "ci95": [
+          -2.25,
+          -1.242
+        ],
+        "n": 120,
+        "verdict": "beats"
+      },
+      "soft-exact": {
+        "mean_diff_mm": 0.18,
+        "ci95": [
+          -0.028,
+          0.485
+        ],
+        "n": 120,
+        "verdict": "ties"
+      },
+      "mean_tre": {
+        "naive": 11.36,
+        "exact": 2.007,
+        "ransac": 3.659,
+        "ransac_adaptive": 2.043,
+        "soft": 2.187,
+        "soft_disp": 1.955,
+        "oracle": 1.753
+      }
+    }
+  },
+  "secondary": {
+    "soft-exact": {
+      "mean_diff_mm": 0.02,
+      "ci95": [
+        -0.037,
+        0.088
+      ],
+      "n": 600,
+      "verdict": "ties"
+    },
+    "soft_disp-exact": {
+      "mean_diff_mm": -0.04,
+      "ci95": [
+        -0.084,
+        0.004
+      ],
+      "n": 600,
+      "verdict": "ties"
+    },
+    "soft_disp-soft": {
+      "mean_diff_mm": -0.061,
+      "ci95": [
+        -0.112,
+        -0.02
+      ],
+      "n": 600,
+      "verdict": "beats"
+    }
+  },
+  "wall_time_ms": {
+    "naive": 0.0,
+    "exact": 3.0,
+    "ransac": 199.0,
+    "ransac_adaptive": 492.0,
+    "soft": 83.0,
+    "soft_disp": 68.0
+  },
+  "gap_to_oracle_mm": {
+    "naive": 6.548,
+    "exact": 0.225,
+    "ransac": 0.547,
+    "ransac_adaptive": 0.221,
+    "soft": 0.245,
+    "soft_disp": 0.185
+  }
+}

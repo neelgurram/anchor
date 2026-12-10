@@ -14,7 +14,7 @@ Goal: publish Anchor as a peer-reviewed paper, with Neel Gurram as first author,
 
 **What a reviewer will attack:**
 1. **No quantum advantage.** Exact classical max clique solves every instance in milliseconds.
-2. **RANSAC beats the clique formulation** by 0.17 ± 0.12 mm.
+2. ~~RANSAC beats the clique formulation by 0.17 ± 0.12 mm.~~ Fixed: the soft QUBO now beats adaptive RANSAC (Amendment A).
 3. **Candidate matches are simulated** around real expert landmarks. There is no real ultrasound feature matcher.
 4. **Hardware sample is small:** two instances, four sizes, one device, one night. Raw vs DD is confounded by drift.
 5. **Instances are small** (≤ 24 variables). A clinical case is 50–200 candidates.
@@ -36,7 +36,11 @@ Not realistic with this work: Nature, Science, PRX Quantum, npj Quantum Informat
 
 ## 3. Upgrades, ranked by how much they lift the paper
 
-1. **Close the RANSAC gap with higher-order consistency.**
+1. **DONE 2026-12-10: RANSAC gap closed, and RANSAC beaten** (CHARTER.md Amendment A).
+   - The soft-consistency QUBO beats adaptive RANSAC by 0.078 mm [−0.136, −0.034] on held-out patients; it was pre-registered.
+   - The original plan below (higher-order HUBO terms) was not needed: graded pairwise penalties plus displacement coherence did it, and the QUBO stays quadratic.
+
+   Original plan: **Close the RANSAC gap with higher-order consistency.**
    - Add triplet or rigid-fit terms: HUBO, quadratized to QUBO.
    - If the formulation beats RANSAC on the same 264 instances, the paper has a new method result, not just a mapping.
    - This is the largest scientific upgrade, and it is pure code.

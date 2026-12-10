@@ -79,6 +79,40 @@ def solve_ransac(inst: Instance, iters: int = 500, seed: int = 0, **_) -> SolveR
     return _single(inst, "ransac", best_sel, t0, method=f"RANSAC rigid, {iters} iters, thr {thr:.1f} mm")
 
 
+def adaptive_iters(k: int, confidence: float = 0.99) -> int:
+    """Standard RANSAC budget: enough 3-samples to draw one all-inlier sample with the given
+    confidence when 1 in k candidates per landmark is true (CHARTER.md, Amendment A)."""
+    p_good = (1.0 / k) ** 3
+    if p_good >= 1.0:
+        return 1
+    return int(np.ceil(np.log(1 - confidence) / np.log(1 - p_good)))
+
+
+def solve_ransac_adaptive(inst: Instance, seed: int = 0, **_) -> SolveResult:
+    res = solve_ransac(inst, iters=max(500, adaptive_iters(inst.problem.k)), seed=seed)
+    res.solver = "ransac_adaptive"
+    return res
+
+
+def _soft(inst: Instance, disp: bool, name: str) -> SolveResult:
+    from ..soft import build_soft_qubo, solve_qubo_exact
+    t0 = time.perf_counter()
+    Q = build_soft_qubo(inst.problem, inst.w, disp=disp)
+    sel = solve_qubo_exact(Q)
+    res = _single(inst, name, sel, t0, method="soft-consistency QUBO, exact (MILP/HiGHS)", disp=disp)
+    res.best_energy = energy(Q, sel)
+    res.approx_ratio = None          # optimises a different objective than the clique weight
+    return res
+
+
+def solve_soft(inst: Instance, **_) -> SolveResult:
+    return _soft(inst, False, "soft")
+
+
+def solve_soft_disp(inst: Instance, **_) -> SolveResult:
+    return _soft(inst, True, "soft_disp")
+
+
 def solve_sa(inst: Instance, num_reads: int = 200, seed: int = 0, **_) -> SolveResult:
     """Simulated annealing on the same QUBO (classical; dwave-samplers)."""
     import dimod

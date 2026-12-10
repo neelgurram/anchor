@@ -129,3 +129,43 @@ def test_consistency_beats_naive_on_average():
         tre_ex.append(evaluate(c, p, solve_exact(inst).selection).tre)
         tre_nv.append(evaluate(c, p, solve_naive(inst).selection).tre)
     assert np.mean(tre_ex) < np.mean(tre_nv)
+
+
+# ---------------------------------------------------------------- Amendment A: soft QUBO
+def test_soft_milp_matches_brute_force():
+    from anchor.qubo import weights
+    from anchor.soft import build_soft_qubo, solve_qubo_exact
+    case = load_case(list_cases()[0])
+    for seed in range(3):
+        p = make_problem(case, n_used=6, k=2, outlier_rate=0.4, seed=seed)
+        w = weights(p)
+        for disp in (False, True):
+            Q = build_soft_qubo(p, w, disp=disp)
+            x = solve_qubo_exact(Q)
+            _, e_bf = brute_force(Q)
+            assert np.isclose(energy(Q, x), e_bf, atol=1e-6)
+
+
+def test_soft_never_picks_two_candidates_for_one_landmark():
+    from anchor.solvers.classical import solve_soft_disp
+    case = load_case(list_cases()[1])
+    p = make_problem(case, n_used=8, k=3, outlier_rate=0.4, seed=0)
+    sel = solve_soft_disp(make_instance(p)).selection
+    lm = p.cand_landmark[sel]
+    assert len(lm) == len(set(lm.tolist()))
+
+
+def test_soft_costs_zero_on_consistent_pairs():
+    from anchor.qubo import weights
+    from anchor.soft import pair_costs
+    case = load_case(list_cases()[0])
+    p = make_problem(case, n_used=6, k=2, outlier_rate=0.0, seed=0)
+    C = pair_costs(p, weights(p), disp=False)
+    adj = consistency_graph(p)
+    assert (C[adj] == 0).all()           # every clique edge is free
+
+
+def test_adaptive_iters():
+    from anchor.solvers.classical import adaptive_iters
+    assert adaptive_iters(1) == 1
+    assert adaptive_iters(2) == 35 and adaptive_iters(10) == 4603
