@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, type ProblemData, type SolveData } from "./api";
+import { Info } from "./icons";
 
 export default function Lab({ problem, solve, results }: { problem: ProblemData | null; solve: SolveData | null; results?: boolean }) {
   return results ? <Results /> : <SolverLab problem={problem} solve={solve} />;
@@ -10,32 +11,43 @@ function SolverLab({ problem, solve }: { problem: ProblemData | null; solve: Sol
   const [loading, setLoading] = useState(false);
   useEffect(() => { setCirc(null); }, [problem?.problem_id]);
 
-  if (!problem) return <div className="panel"><p>Load a patient on the Surgery tab first.</p></div>;
+  if (!problem) return (
+    <div className="pane">
+      <div className="empty"><Info size={16} /><span>Load a patient on the Surgery tab first.</span></div>
+    </div>
+  );
   const q = problem.qubo;
   return (
-    <div className="panel lab">
+    <div className="pane lab">
       <h3>The problem the quantum computer sees</h3>
-      <div className="kv"><span>Qubits (one per candidate match)</span><b>{q.qubits}</b></div>
-      <div className="kv"><span>Consistent pairs (graph edges)</span><b>{problem.graph.n_edges}</b></div>
-      <div className="kv"><span>Penalty couplings in the QUBO</span><b>{q.quadratic}</b></div>
-      <div className="kv"><span>Best answer (classical exact)</span><b>{q.opt_size} matches</b></div>
-      <p className="muted">Score = −(matches kept) + penalty × (pairs kept that disagree). The lowest score is the largest set of matches that all agree.</p>
+      <div className="card kvs">
+        <div className="kv"><span>Qubits (one per candidate match)</span><b>{q.qubits}</b></div>
+        <div className="kv"><span>Consistent pairs (graph edges)</span><b>{problem.graph.n_edges}</b></div>
+        <div className="kv"><span>Penalty couplings in the QUBO</span><b>{q.quadratic}</b></div>
+        <div className="kv"><span>Best answer (classical exact)</span><b>{q.opt_size} matches</b></div>
+      </div>
+      <p className="muted formula">Score = −(matches kept) + penalty × (pairs kept that disagree). The lowest score is the largest set of matches that all agree.</p>
 
       <h3>Circuit (one QAOA layer)</h3>
-      {!circ && <button className="primary" disabled={loading} onClick={async () => { setLoading(true); try { setCirc(await api.circuit(problem.problem_id)); } finally { setLoading(false); } }}>{loading ? "Drawing…" : "Show circuit"}</button>}
+      {!circ && (
+        <button className={`btn ${loading ? "ghost" : "primary"}`} disabled={loading}
+                onClick={async () => { setLoading(true); try { setCirc(await api.circuit(problem.problem_id)); } finally { setLoading(false); } }}>
+          <span>{loading ? "Drawing…" : "Show circuit"}</span>
+        </button>
+      )}
       {circ && (
         <>
-          <div className="kv"><span>After compiling for IBM Heron</span><b>{circ.stats.two_qubit_gates} two-qubit gates, depth {circ.stats.depth}</b></div>
+          <div className="chips"><span className="chip">After compiling for IBM Heron: {circ.stats.two_qubit_gates} two-qubit gates, depth {circ.stats.depth}</span></div>
           <div className="circuit" dangerouslySetInnerHTML={{ __html: circ.svg }} />
         </>
       )}
 
-      <h3>Sampled answers{solve ? ` · ${solve.meta.label}` : ""}</h3>
+      <h3>Sampled answers{solve ? <span className="h-sub"> · {solve.meta.label}</span> : ""}</h3>
       {!solve || solve.result.samples.length === 0
         ? <p className="muted">Run QAOA, digitized anneal, simulated annealing or a recorded QPU run to see its sampled bitstrings.</p>
         : <Samples s={solve} />}
       {solve?.result.provenance && (
-        <details><summary>Provenance</summary><pre>{JSON.stringify(solve.result.provenance, null, 1)}</pre></details>
+        <details className="card"><summary>Provenance</summary><pre>{JSON.stringify(solve.result.provenance, null, 1)}</pre></details>
       )}
     </div>
   );
@@ -91,24 +103,28 @@ function Results() {
   }, []);
   const pd = bench?.paired_tre_difference;
   return (
-    <div className="panel lab">
-      <h3>Benchmark across all 22 patients</h3>
+    <div className="pane lab results">
+      <header className="pane-head">
+        <div className="eyebrow">Results</div>
+        <h2>Benchmark across all 22 patients</h2>
+        <Headline bench={bench} hwa={hwa} conf={conf} />
+      </header>
       {!bench && <p className="muted">{msg ?? "Loading…"}</p>}
       {bench?.headline && (
         <>
-          <table>
-            <thead><tr><th>Solver</th><th>Map error</th><th>Correct kept</th><th>vs optimum</th><th>Shots optimal</th><th>Time</th></tr></thead>
+          <table className="tbl">
+            <thead><tr><th>Solver</th><th className="num">Map error</th><th className="num">Correct kept</th><th className="num">vs optimum</th><th className="num">Shots optimal</th><th className="num">Time</th></tr></thead>
             <tbody>{bench.headline.map((r: any) => (
-              <tr key={r.solver}><td>{r.label}</td><td>{r.tre.toFixed(2)} ± {r.tre_ci.toFixed(2)} mm</td>
-                <td>{pct(r.precision)}</td><td>{pct(r.approx_ratio)}</td><td>{pct(r.p_optimal, 1)}</td>
-                <td>{r.wall_time_s < 1 ? `${Math.round(r.wall_time_s * 1000)} ms` : `${r.wall_time_s.toFixed(1)} s`}</td></tr>
+              <tr key={r.solver}><td>{r.label}</td><td className="num">{r.tre.toFixed(2)} ± {r.tre_ci.toFixed(2)} mm</td>
+                <td className="num">{pct(r.precision)}</td><td className="num">{pct(r.approx_ratio)}</td><td className="num">{pct(r.p_optimal, 1)}</td>
+                <td className="num">{r.wall_time_s < 1 ? `${Math.round(r.wall_time_s * 1000)} ms` : `${r.wall_time_s.toFixed(1)} s`}</td></tr>
             ))}</tbody>
           </table>
           <p className="muted">{bench.headline[0].n} instances (8–16 qubits, 20–40% bad matches), simulated live on Aer. ± is a 95% bootstrap interval.</p>
         </>
       )}
       {pd && (
-        <div className="findings">
+        <div className="card findings">
           <div className="kv"><span>Consistency check vs naive</span><b>{Math.abs(pd["exact-naive"].mean_mm).toFixed(2)} mm better</b></div>
           <div className="kv"><span>QAOA vs exact (paired)</span><b>{pd["qaoa-exact"].mean_mm.toFixed(2)} ± {pd["qaoa-exact"].ci95_mm.toFixed(2)} mm</b></div>
           <div className="kv"><span>Digitized anneal vs exact</span><b>{pd["danneal-exact"].mean_mm.toFixed(2)} ± {pd["danneal-exact"].ci95_mm.toFixed(2)} mm</b></div>
@@ -117,15 +133,15 @@ function Results() {
         </div>
       )}
       {bench?.figures?.map((f: string) => (
-        <figure key={f}><img className="fig" src={`/api/figure/${f}`} alt={CAPTION[f] ?? f} /><figcaption className="muted">{CAPTION[f]}</figcaption></figure>
+        <figure key={f} className="card fig-card"><img className="fig" src={`/api/figure/${f}`} alt={CAPTION[f] ?? f} /><figcaption className="muted">{CAPTION[f]}</figcaption></figure>
       ))}
       {bench?.revisit_trigger && (
         <>
           <h3>When would quantum hardware be worth revisiting?</h3>
-          <table>
-            <thead><tr><th>Qubits</th><th>2q gates (p = 1)</th><th>Error-free runs today</th><th>2q error needed for 50%</th></tr></thead>
+          <table className="tbl">
+            <thead><tr><th>Qubits</th><th className="num">2q gates (p = 1)</th><th className="num">Error-free runs today</th><th className="num">2q error needed for 50%</th></tr></thead>
             <tbody>{bench.revisit_trigger.filter((r: any) => r.p === 1).map((r: any) => (
-              <tr key={r.qubits}><td>{r.qubits}</td><td>{r.two_qubit_gates}</td><td>{pct(r.error_free_now, 1)}</td><td>{r.eps_needed_for_50pct.toExponential(1)}</td></tr>
+              <tr key={r.qubits}><td>{r.qubits}</td><td className="num">{r.two_qubit_gates}</td><td className="num">{pct(r.error_free_now, 1)}</td><td className="num">{r.eps_needed_for_50pct.toExponential(1)}</td></tr>
             ))}</tbody>
           </table>
           <p className="muted">Heron median two-qubit error today: {bench.heron_median_2q_error.toExponential(1)}. A clinical case needs 50–200 qubits.</p>
@@ -135,7 +151,7 @@ function Results() {
       {!conf && <p className="muted">Confidence study not run yet.</p>}
       {conf && (
         <>
-          <div className="findings">
+          <div className="card findings">
             <div className="kv"><span>Bad maps the alarm caught (patients it was not tuned on)</span><b>{pct(conf.alarm.test.sensitivity)}</b></div>
             <div className="kv"><span>Good maps it left alone</span><b>{pct(conf.alarm.test.specificity)}</b></div>
             <div className="kv"><span>Naive maps caught</span><b>{pct(conf.by_solver.naive.test.sensitivity)}</b></div>
@@ -148,7 +164,7 @@ function Results() {
               (ρ {conf.spread_vs_real_spearman.toFixed(2)} vs {conf.spread_vs_real_spearman_hide_one_only.toFixed(2)} with the hide-one check alone).
             </p>
           </div>
-          <figure><img className="fig" src="/api/figure/confidence.png" alt="Confidence validation" />
+          <figure className="card fig-card"><img className="fig" src="/api/figure/confidence.png" alt="Confidence validation" />
             <figcaption className="muted">{conf.n_maps.toLocaleString()} corrected maps, 22 patients. Nothing in the confidence engine sees the truth.</figcaption></figure>
         </>
       )}
@@ -156,15 +172,15 @@ function Results() {
       {!noise && <p className="muted">Noise-model study not run yet.</p>}
       {noise && (
         <>
-          <img className="fig" src="/api/figure/noise.png" alt={CAPTION["noise.png"]} />
-          <figcaption className="muted">{CAPTION["noise.png"]}</figcaption>
+          <figure className="card fig-card"><img className="fig" src="/api/figure/noise.png" alt={CAPTION["noise.png"]} />
+            <figcaption className="muted">{CAPTION["noise.png"]}</figcaption></figure>
         </>
       )}
       <h3>What happened on a real quantum computer?</h3>
       {hw && hw.length === 0 && <p className="muted">No hardware runs recorded yet.</p>}
       {hwa && (
         <>
-          <div className="findings">
+          <div className="card findings">
             <div className="kv"><span>Best of 2,000 shots was the optimal answer</span><b>{hwa.same_as_exact.replace("/", " of ")} runs</b></div>
             <div className="kv"><span>Map error, hardware answers vs exact solver</span>
               <b>{avgHw(hwa).toFixed(2)} vs {hwa.map_error_exact.toFixed(2)} mm</b></div>
@@ -179,16 +195,29 @@ function Results() {
               Classical exact solving is instant at this size, so no speed-up is claimed.
             </p>
           </div>
-          <figure><img className="fig" src="/api/figure/hardware.png" alt="Hardware vs simulators" />
+          <figure className="card fig-card"><img className="fig" src="/api/figure/hardware.png" alt="Hardware vs simulators" />
             <figcaption className="muted">Every number is re-scored from the raw bitstrings saved in results/hardware/.</figcaption></figure>
-          <table>
-            <thead><tr><th>Job</th><th>Device</th><th>Setting</th><th>Circuits</th></tr></thead>
+          <table className="tbl">
+            <thead><tr><th>Job</th><th>Device</th><th>Setting</th><th className="num">Circuits</th></tr></thead>
             <tbody>{hwa.job_ids.map(([id, kind]: [string, string]) => (
-              <tr key={id}><td><code>{id}</code></td><td>{hwa.backend}</td><td>{kind}</td><td>{hwa.n_runs / hwa.job_ids.length}</td></tr>
+              <tr key={id}><td><code>{id}</code></td><td>{hwa.backend}</td><td>{kind}</td><td className="num">{hwa.n_runs / hwa.job_ids.length}</td></tr>
             ))}</tbody>
           </table>
         </>
       )}
+    </div>
+  );
+}
+
+/** Headline chips: three numbers lifted verbatim from the backend's result files. */
+function Headline({ bench, hwa, conf }: { bench: any; hwa: any; conf: any }) {
+  const qaoa = bench?.headline?.find((r: any) => r.solver === "qaoa");
+  if (!qaoa && !hwa && !conf) return null;
+  return (
+    <div className="chips headline">
+      {qaoa && <span className="chip">QAOA map error <b>{qaoa.tre.toFixed(2)} ± {qaoa.tre_ci.toFixed(2)} mm</b></span>}
+      {hwa && <span className="chip">IBM {hwa.backend}: optimum in <b>{hwa.same_as_exact.replace("/", " of ")}</b> runs</span>}
+      {conf && <span className="chip">Alarm caught <b>{pct(conf.alarm.test.sensitivity)}</b> of bad maps</span>}
     </div>
   );
 }

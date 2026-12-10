@@ -1,17 +1,23 @@
 import * as THREE from "three";
 
+// Scene + UI palette. The UI is neutral; colour is reserved for data (landmarks, matches, heatmap),
+// status (good / warn / bad) and one accent for the next action and live solver state.
+// Mirror of the CSS custom properties in styles.css; see DESIGN.md.
 export const COLORS = {
-  bg: "#06080b",
-  accent: "#19d3c5",
-  mri: "#9b8cff",
-  us: "#4cc9f0",
-  kept: "#3ddc97",
-  rejected: "#ff5d6c",
-  held: "#f4f6f8",
-  warn: "#ffb547",
+  bg: "#08090b",
+  accent: "#45d6c4",      // spent once per screen: next action + live state
+  mri: "#a597ff",         // pre-op MRI landmark
+  us: "#5ec4ea",          // ultrasound candidate
+  kept: "#52d39b",        // trusted match
+  rejected: "#ef6b73",    // rejected match
+  held: "#f3f5f7",        // hidden expert check point
+  warn: "#f0b45c",
+  ring: "#e9edf2",        // craniotomy outline: neutral, so the accent is not spent in the scene
+  pending: "#8c96a3",
 };
 
 // Error colormap (mm), same anchors as Continuum: blue < 1 mm, cyan, yellow 3 mm, red > 5 mm.
+// This is a data encoding and is shared with the legend; do not restyle it.
 export const ERROR_STOPS = [
   { mm: 0, hex: "#2b6cff" },
   { mm: 1, hex: "#19d3c5" },

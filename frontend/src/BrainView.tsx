@@ -25,8 +25,8 @@ export interface ViewState {
 }
 
 export const DISPLAY_CAP_MM = 30;
-const TISSUE = new THREE.Color("#c7a7a2");
-const TISSUE_SITE = new THREE.Color("#d9b2a6");
+const TISSUE = new THREE.Color("#c4aaa5");
+const TISSUE_SITE = new THREE.Color("#d6b4a9");
 
 function easeInOut(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -106,7 +106,7 @@ function BrainMesh({ s }: { s: ViewState }) {
 
   return (
     <mesh geometry={geo}>
-      <meshStandardMaterial vertexColors roughness={0.62} metalness={0.04} />
+      <meshStandardMaterial vertexColors roughness={0.72} metalness={0.02} />
     </mesh>
   );
 }
@@ -145,8 +145,8 @@ function Craniotomy({ site, normal }: { site: Vec3; normal: Vec3 }) {
   const p = useMemo(() => new THREE.Vector3(...site).addScaledVector(new THREE.Vector3(...normal), 2), [site, normal]);
   return (
     <mesh position={p} quaternion={q} renderOrder={5}>
-      <torusGeometry args={[30, 0.45, 8, 96]} />
-      <meshBasicMaterial color={COLORS.accent} transparent opacity={0.55} />
+      <torusGeometry args={[30, 0.4, 8, 128]} />
+      <meshBasicMaterial color={COLORS.ring} transparent opacity={0.42} />
     </mesh>
   );
 }
@@ -162,7 +162,7 @@ function CameraRig({ problem }: { problem: ProblemData | null }) {
     const lat = new THREE.Vector3(Math.sign(site.x) || 1, 0, 0);
     const dir = n.clone().multiplyScalar(0.65).add(lat.multiplyScalar(0.7)).add(new THREE.Vector3(0, 0.3, 0)).normalize();
     const look = site.clone().multiplyScalar(0.5);            // halfway between site and brain centre
-    const pos = look.clone().addScaledVector(dir, 400);
+    const pos = look.clone().addScaledVector(dir, 450);
     goal.current = { pos, look, t: 0 };
   }, [problem]);
   useFrame((_, dt) => {
@@ -177,17 +177,19 @@ function CameraRig({ problem }: { problem: ProblemData | null }) {
 }
 
 const LINE_COLOR: Record<LineState, string> = {
-  hidden: "#000000", pending: "#8d99a8", kept: COLORS.kept, rejected: COLORS.rejected,
+  hidden: "#000000", pending: COLORS.pending, kept: COLORS.kept, rejected: COLORS.rejected,
 };
 
 export default function BrainView({ s }: { s: ViewState }) {
   const p = s.problem;
   return (
     <Canvas camera={{ position: [260, 160, 300], fov: 32, near: 1, far: 3000 }} dpr={[1, 2]}
-            gl={{ antialias: true }} style={{ background: COLORS.bg }}>
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[120, 260, 180]} intensity={1.25} />
-      <directionalLight position={[-200, -60, -150]} intensity={0.35} color="#7aa7ff" />
+            gl={{ antialias: true, alpha: true }} style={{ background: "transparent" }}>
+      {/* Studio light: soft sky/ground fill, one warm key, one cool rim. The backdrop is CSS (.stage). */}
+      <hemisphereLight args={["#f3eee8", "#14110e", 0.42]} />
+      <ambientLight intensity={0.2} />
+      <directionalLight position={[120, 260, 180]} intensity={1.1} color="#fff6ee" />
+      <directionalLight position={[-220, 40, -200]} intensity={0.35} color="#b4c8ff" />
       {s.brain && <BrainMesh s={s} />}
       {p && <Craniotomy site={p.placement.site} normal={p.placement.normal} />}
       {p && s.showMri && <Dots pts={p.landmarks.mri_used} color={COLORS.mri} />}
