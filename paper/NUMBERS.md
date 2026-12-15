@@ -1,0 +1,104 @@
+# Numbers for the manuscript
+
+Every number you may quote, with the file it comes from. If a number isn't here, don't put it in the paper.
+
+## Headline (the paper's main claim)
+**The soft-consistency QUBO beats adaptive RANSAC on held-out patients.**
+- Mean paired difference in held-out TRE: **−0.078 mm, 95% CI [−0.136, −0.034]** (720 instances, 12 test patients).
+- Patient-clustered CI: [−0.146, −0.029].
+- Better on average for 10 of 12 test patients.
+- It was pre-registered, with the design done on calibration patients only.
+- Source: `results/soft/test_summary.json`, CHARTER.md Amendment A.
+
+**Say it precisely.** The win comes from the *formulation*: graded penalties that a hard clique can't express. In Amendment A it was solved by a classical exact solver (MILP). Quantum solvers *run* that formulation (Amendment B, below). They do not *beat* a classical solver of it. "Quantum beats classical" is a claim the data does not support. "A QUBO formulation, solvable on quantum hardware, beats the standard classical method (RANSAC)" is supported.
+
+## Amendment A: test patients (12 odd-numbered, 720 instances)
+| | Naive | Exact clique | RANSAC (500) | RANSAC-adaptive | Soft | **Soft+disp** | Oracle |
+|---|---|---|---|---|---|---|---|
+| Mean TRE (mm) | 8.85 | 2.231 | 2.435 | 2.169 | 2.164 | **2.091** | 1.909 |
+| Gap to oracle (mm) | 6.941 | 0.322 | 0.527 | 0.261 | 0.255 | **0.183** | 0 |
+| Recall of true matches | 0.71 | 0.959 | 0.917 | 0.976 | 0.987 | **0.993** | 1 |
+| Precision | 0.71 | 0.988 | 0.938 | 0.984 | 0.987 | **0.995** | 1 |
+| Mean solve time (ms) | 0 | 3 | 214 | 517 | 83 | 86 | — |
+
+By k (soft+disp − RANSAC-adaptive):
+| k | Diff (mm) | 95% CI | Verdict |
+|---|---|---|---|
+| 2 | −0.006 | [−0.022, 0.007] | ties |
+| 3 | −0.035 | [−0.063, −0.011] | beats |
+| 5 | −0.191 | [−0.436, −0.030] | beats |
+| 10 | −0.138 | [−0.273, −0.021] | beats |
+
+Other paired comparisons (all 720):
+- soft − exact clique −0.067 [−0.127, −0.010];
+- soft+disp − exact clique −0.139 [−0.220, −0.076];
+- soft+disp − soft −0.072 [−0.132, −0.025].
+
+More:
+- RANSAC with the old fixed 500 iterations falls to 3.55 mm at k = 10. The budget matters, which is why the fair baseline is the adaptive one.
+- Calibration patients (where the design was chosen): −0.036 [−0.076, −0.003]. The effect is *larger* on test patients, so it is not overfitting.
+- Soft+disp closes about 30% of RANSAC-adaptive's remaining gap to the oracle (0.261 → 0.183 mm).
+- Why the clique lost to RANSAC originally: recall, not precision (clique keeps 95.2% of true matches vs RANSAC 99.4%; precision 0.988 vs 0.995).
+- Figures: `paper/figures/fig_soft_vs_ransac.pdf`, `fig_charge.pdf`.
+
+## Amendment B: quantum and sampling solvers on the soft QUBO
+FILLED IN AFTER THE TEST RUN (see below).
+
+## Original benchmark (max-clique QUBO, Nov 2026; all 22 patients, 264 instances)
+Source: `results/benchmark/summary.json`.
+- Held-out TRE:
+  - uncorrected 5.36 mm, naive 5.57 mm (±0.63);
+  - RANSAC 2.02 (±0.08);
+  - exact clique 2.19 (±0.15);
+  - SA 2.19;
+  - digitized anneal 2.19;
+  - QAOA 2.17.
+- Paired:
+  - exact − naive −3.38 mm (±0.58);
+  - QAOA − exact −0.02 (±0.06);
+  - digitized anneal − exact 0.00 (±0.004);
+  - exact − RANSAC +0.175 (±0.121). This is the gap Amendment A closed.
+- Per-shot optimum probability: SA 0.78, QAOA about 0.07% (stated in the README). Use the `by_qubits` field if you need per-size values.
+- Classical exact max clique timing: median 0.29 ms (16 nodes) to 39 ms (160 nodes, 40 landmarks).
+- Hardware threshold (`revisit_trigger`, Heron median 2-qubit error 0.33%):
+  - QAOA p = 1 at 12 qubits has 179 two-qubit gates; 55% of runs are error-free now; 50% needs ε ≤ 0.39%.
+  - At 24 qubits: 909 gates; 5% error-free; needs ε ≤ 0.076%.
+  - At 30 qubits: 1793 gates; 0.3% error-free; needs ε ≤ 0.039%.
+
+## IBM hardware (Nov 8 2026; max-clique QUBO)
+Source: `results/hardware/analysis.json`.
+- Run: ibm_fez (Heron r2); 48 runs = 24 circuits × {raw, DD + twirling}; 2 patient instances × sizes 6, 8, 10, 12 qubits × 3 schedules.
+- Hardware reached **83%** of the noise model's consistent-shot rate and **6.0×** random guessing.
+- In **42 of 48** runs the best shot was the exact optimum, giving the same map error as exact (2.21 mm; best possible 2.20 mm; uncorrected 12.61 mm).
+- DD + twirling reached **85%** of raw, so it did not help. The two jobs ran about 3 h apart, so calibration drift is a confound.
+
+Consistent-shot rate by schedule:
+
+| Schedule | Ideal | Noise model | ibm_fez raw | ibm_fez DD+tw | Random |
+|---|---|---|---|---|---|
+| QAOA p = 1 | 0.520 | 0.442 | 0.388 | 0.368 | 0.085 |
+| Anneal p = 2 | 0.677 | 0.526 | 0.433 | 0.414 | 0.085 |
+| Anneal deep | 0.761 | 0.428 | 0.370 | 0.290 | 0.085 |
+
+- Job IDs: `dbnuils4148s7391lgkg` (DD+twirling), `dbnvsu8qtr0c73adohg0` (raw).
+- Figure: `paper/figures/fig_hardware.pdf`.
+
+## Confidence map (optional, one paragraph at most)
+Source: `results/confidence/summary.json`.
+- Hide-one alarm with a threshold of 3 mm, chosen on calibration patients. On test patients it:
+  - catches 66% of bad maps (205 of 311);
+  - leaves 84% of good maps alone.
+- Spearman ρ between estimated and real error: 0.41.
+- Median real error is 1.34 mm where spread is under 1 mm, and 3.49 mm where it is over 5 mm.
+- The quantum alternative answers add nothing here. Don't pitch this as quantum.
+
+## Novelty (from the 2026-12-15 literature check)
+No published work applies QUBO, QAOA or annealing to MRI↔ultrasound registration, brain-shift correction, or landmark outlier rejection in medical imaging.
+
+The closest work:
+- **Chrisochoides et al. 2023:** quantum *edge detection* in a brain-shift pipeline, simulator only, fidelity lost beyond 5 qubits, no QUBO, no hardware.
+- **Quantum robust fitting:** Chin 2020, Doan 2022, Yang 2024 (IonQ). Generic vision data only.
+- **Annealer model fitting and correspondence:** Pandey 2025, Golyanik 2020. Non-medical.
+- **Classical max-clique registration:** TEASER (Yang 2021).
+
+Claim it as "first, to our knowledge".

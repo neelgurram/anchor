@@ -1,0 +1,118 @@
+% Anchor — QSys 2027 submission skeleton (IEEE conference, double-blind).
+% Write in Overleaf: New Project -> Upload this folder. IEEEtran.cls is built in there.
+% Every number you need is in paper/NUMBERS.md, with the file it comes from.
+% Methods facts (settings, formulas) are in paper/METHODS_FACTS.md.
+% Keep it anonymous: no names, no FAU, no "our state hackathon win", no GitHub URL with your username.
+
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{TITLE: e.g. ``Soft-Consistency QUBOs for Trustworthy MRI--Ultrasound Landmark Matching in Brain-Shift Correction''}
+
+% Double-blind: leave the author block anonymous for submission.
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Anonymous Institution}}
+
+\maketitle
+
+\begin{abstract}
+% ~150-200 words. Problem (brain shift, untrustworthy matches) -> what you did (QUBO; soft
+% penalties) -> the headline numbers (soft QUBO vs adaptive RANSAC; quantum solvers reach the
+% soft optimum; IBM hardware) -> the honest limit (no quantum speed-up at this size).
+% WRITE THIS LAST.
+\end{abstract}
+
+\begin{IEEEkeywords}
+QUBO, QAOA, quantum annealing, image-guided neurosurgery, brain shift, robust registration
+\end{IEEEkeywords}
+
+\section{Introduction}
+% YOU WRITE THIS. Suggested flow:
+% 1. Brain shift: the brain moves during surgery, the pre-op MRI goes out of date.
+% 2. Intra-op ultrasound can measure the shift if we can trust MRI<->US landmark matches.
+% 3. Matches contain wrong ones; trusting a wrong one bends the whole correction.
+% 4. Picking a mutually consistent set of matches is a combinatorial problem -> QUBO -> can run on
+%    quantum hardware (gate-model and annealers).
+% 5. Contributions (each tied to a number, see NUMBERS.md):
+%    (i)  a soft-consistency QUBO that beats adaptive RANSAC on held-out patients (pre-registered);
+%    (ii) gate-model and annealing solvers reach its optimum (Amendment B);
+%    (iii) real IBM hardware runs + a noise study with a hardware threshold;
+%    (iv) a pre-registered benchmark charter with held-out patients and negative results reported.
+
+\section{Related Work}
+% Three short paragraphs. Use refs.bib (verified).
+% A. Quantum correspondence and robust fitting: Golyanik20, Doan22, Chin20, Yang24, Pandey25.
+% B. Classical consistency-based outlier rejection for registration: RANSAC (Fischler81), TEASER (Yang21 max clique).
+% C. Brain-shift correction with ultrasound: RESECT (Xiao17), CuRIOUS (Xiao20), ReMIND (Juvekar24),
+%    keypoint matching (Machado18, Morozov CrossKEY), physics-based + quantum (Chrisochoides23).
+% End with the gap: no prior quantum work on MRI-US brain-shift match selection (see NOVELTY in NUMBERS.md).
+
+\section{Problem Formulation}
+% From METHODS_FACTS.md sections 1-3: candidates, weights, consistency graph, max-weight clique QUBO,
+% then the soft-consistency QUBO (distance + displacement violations, graded charge). One figure idea:
+% the charge function (0 / linear / P).
+\begin{equation}
+E(\mathbf{x}) = -\sum_i w_i x_i + \sum_{i<j} c_{ij} x_i x_j
+\end{equation}
+
+\section{Methods}
+% METHODS_FACTS.md sections 4-7: solvers (naive, RANSAC, adaptive RANSAC, exact MILP, SA, QAOA,
+% digitized anneal), the selection rule (best shot + greedy descent), the TPS warp, the random floor,
+% hardware protocol (ibm_fez, DD+twirling vs raw).
+
+\section{Experimental Setup}
+% Dataset: RESECT, 22 patients with expert MRI<->US landmarks. Simulated candidate matches (say so
+% plainly). Pre-registered charter; calibration = even case numbers, test = odd. Metric = TRE on
+% held-out landmarks. Paired bootstrap CIs, patient-clustered CIs.
+
+\section{Results}
+% A. Consistency vs naive (original benchmark).                     -> Fig: tre_by_solver.png
+% B. Soft QUBO vs RANSAC (Amendment A, the headline).                -> Table I
+% C. Quantum and annealing solvers on the soft QUBO (Amendment B).   -> Table II
+% D. Noise and real hardware.                                        -> Fig: soft_noise.png, hardware.png
+\begin{table}[t]
+\caption{Held-out TRE (mm) on test patients (Amendment A). Fill from NUMBERS.md.}
+\label{tab:amendA}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Method & Mean TRE & Gap to oracle \\
+\midrule
+Naive & & \\
+Exact max clique & & \\
+RANSAC (adaptive) & & \\
+Soft QUBO + displacement & & \\
+Oracle & & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/soft_noise.png}
+\caption{Per-shot probability of the exact soft-QUBO optimum: ideal simulator, IBM Heron noise model, and random guessing.}
+\label{fig:noise}
+\end{figure}
+
+\section{Discussion}
+% YOU WRITE THIS. Points to cover honestly:
+% - Where the win comes from: the FORMULATION (graded penalties a hard clique cannot express),
+%   solved here by classical MILP. Quantum solvers reproduce it; they do not beat classical solvers.
+% - The selection rule's greedy descent does real work; the random floor shows how much.
+% - Hardware threshold (revisit_trigger): what 2-qubit error rate would make bigger instances viable.
+% - Path to clinical size: k=10 x 8 landmarks = 80 variables, where the soft QUBO wins most -> annealers.
+
+\section{Limitations and Conclusion}
+% From LIMITATIONS.md: simulated matcher, small instances, few hardware runs, TPS warp, no OR latency.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
