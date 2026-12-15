@@ -10,6 +10,8 @@ Goal: publish Anchor as a peer-reviewed paper, with Neel Gurram as first author,
 | The consistency step fixes bad matching on real neurosurgical data | 264 paired RESECT instances: naive 5.57 mm → exact clique 2.19 mm held-out TRE | Done |
 | QAOA / digitized anneal reach the exact optimum's accuracy in simulation | QAOA 2.17 mm, paired diff −0.02 ± 0.06 mm | Done |
 | It runs on real quantum hardware | 48 runs on IBM ibm_fez; best shot = exact optimum in 42/48 | Done, but a small sample |
+| The soft QUBO beats adaptive RANSAC | −0.078 mm [−0.136, −0.034], 720 held-out instances, pre-registered (Amendment A) | Done |
+| Quantum / annealing solvers reach the soft optimum | SA: all 720. QAOA / digitized anneal: tie RANSAC at 2048 shots; match exact and beat RANSAC (−0.026 mm) at 8192 shots (Amendment B) | Done 2026-12-15 |
 | A hide-one confidence map flags bad corrections | 66% of bad maps caught, 84% of good maps left alone (held-out patients) | Done |
 
 **What a reviewer will attack:**
@@ -91,9 +93,10 @@ Strengths to lead with: a **pre-registered benchmark charter** (rare in quantum 
 
 | When | Step |
 |---|---|
-| Dec 10–13 | Confirm the QSys deadline and topic fit. Freeze the numbers from `results/`. Make the figures. |
-| Dec 13–18 | Write the full draft. Neel writes the intro and discussion in his own words; the methods come from the code. |
-| Dec 18–19 | Internal review (Dr. Krill or Loredo if possible). Anonymize for double-blind. |
-| Dec 20 | Submit to QSys. Post to arXiv after submission, checking QSys's preprint policy first. |
+| Dec 15 | DONE: Amendment B run; manuscript kit in `paper/` (skeleton, refs, numbers, methods facts, figures, checklist). |
+| Dec 15–18 | Neel writes the full draft in Overleaf from `paper/`. Intro and discussion in his own words. |
+| Dec 18 | One outside read (Dr. Krill for clarity; Loredo if he has time). |
+| Dec 19 | Fix, anonymize, check page count (10 pages incl. references), submit on EasyChair. Make the repo private until Feb 8. |
+| Feb 8 2027 | Decision. If accepted: de-anonymize, make the repo public, post to arXiv with the IEEE notice. |
 | Jan–Mar 2027 | Upgrades 1, 3, 4 (higher-order QUBO, D-Wave at FAU, hardware study). |
 | ~Apr 2027 | Submit the upgraded version to QCE 2027, or as a journal extension. |

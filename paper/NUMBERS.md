@@ -41,8 +41,56 @@ More:
 - Why the clique lost to RANSAC originally: recall, not precision (clique keeps 95.2% of true matches vs RANSAC 99.4%; precision 0.988 vs 0.995).
 - Figures: `paper/figures/fig_soft_vs_ransac.pdf`, `fig_charge.pdf`.
 
-## Amendment B: quantum and sampling solvers on the soft QUBO
-FILLED IN AFTER THE TEST RUN (see below).
+## Amendment B: quantum and sampling solvers on the soft QUBO (test patients)
+Source: `results/soft_quantum/test_summary.json`, CHARTER.md Amendment B.
+- Scope: 720 instances. QAOA and digitized anneal ran on the 360 instances with ≤ 18 qubits (ideal statevector simulator).
+- Selection rule: best shot, then greedy single-flip descent.
+
+**Primary (pre-registered, 2048 shots):**
+| Endpoint | Diff (mm) | 95% CI | Verdict |
+|---|---|---|---|
+| B1 QAOA − exact soft | +0.050 | [0.010, 0.108] | not shown equivalent (±0.05) |
+| B1 digitized anneal − exact soft | +0.041 | [0.016, 0.070] | not shown equivalent |
+| B2 QAOA − RANSAC-adaptive | +0.024 | [−0.021, 0.084] | ties |
+| B2 digitized anneal − RANSAC-adaptive | +0.014 | [−0.017, 0.048] | ties |
+| **B3 SA − RANSAC-adaptive, all 720** | **−0.078** | **[−0.133, −0.035]** | **beats**; 10 of 12 patients |
+
+**Secondary (same circuits re-sampled at 8192 shots, no re-tuning):**
+| Comparison | Diff (mm) | 95% CI | Verdict |
+|---|---|---|---|
+| QAOA − exact soft | +0.001 | [−0.004, 0.006] | equivalent |
+| Digitized anneal − exact soft | 0.000 | identical on all 360 | equivalent |
+| **QAOA − RANSAC-adaptive** | **−0.026** | **[−0.043, −0.009]** | **beats** |
+| **Digitized anneal − RANSAC-adaptive** | **−0.027** | **[−0.043, −0.011]** | **beats** |
+| Random + descent − exact soft | +0.104 | [0.050, 0.166] | (control; 2048 shots: +0.467) |
+
+**By size** (share of instances whose best shot is the exact optimum; per-shot optimum rate):
+
+| Qubits | QAOA 2048 | QAOA 8192 | Anneal 2048 | Anneal 8192 | SA | Random 2048 | Per-shot QAOA / anneal / random |
+|---|---|---|---|---|---|---|---|
+| 8 | 100% | 100% | 100% | 100% | 100% | 100% | 7.6% / 8.7% / 0.46% |
+| 12 | 100% | 100% | 100% | 100% | 100% | 100% | 0.80% / 1.1% / 0.08% |
+| 16 | 72% | 97% | 97% | 100% | 100% | 0% | 0.11% / 0.18% / 0 |
+| 18 | 53% | 97% | 56% | 97% | 100% | 0% | 0.035% / 0.043% / 0 |
+
+- SA matches the exact optimum on all 720 instances, including 24–80 variables, where the soft QUBO's win over RANSAC is largest.
+- Mean wall time per instance:
+  - exact MILP 81 ms;
+  - adaptive RANSAC 581 ms;
+  - SA 0.19 s;
+  - simulated QAOA 23 s;
+  - simulated digitized anneal 8 s.
+- Figure: `paper/figures/fig_soft_quantum.pdf`.
+
+**How to say it (honest version):**
+1. "At the pre-registered 2048 shots, gate-model solvers did not reliably reach the soft optimum at 16–18 qubits, and tied RANSAC."
+2. "Re-sampling the same circuits at 8192 shots, they matched the exact optimum and beat RANSAC, while random sampling with the same post-processing did not. The quantum sampler, not the post-processing, carries the result."
+3. "The shot budget needed grows quickly with size: the per-shot optimum rate falls by about 10× per 4 qubits."
+4. "Simulated annealing, the classical analogue of a quantum annealer, reaches the optimum at every size up to 80 variables. This motivates annealing hardware for clinical-size instances."
+
+**Calibration patients** (seen before the test run, for transparency):
+- B1: digitized anneal +0.023 (equivalent); QAOA +0.044 [0.021, 0.071].
+- B3: SA − RANSAC-adaptive −0.036 [−0.077, −0.005].
 
 ## Original benchmark (max-clique QUBO, Nov 2026; all 22 patients, 264 instances)
 Source: `results/benchmark/summary.json`.

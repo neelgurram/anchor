@@ -151,6 +151,47 @@ This is the soft-QUBO counterpart of the clique solvers' repair step. The raw sh
 
 **One secondary added because of this (not a change to the primary):** the same tuned circuits, with no re-optimisation, are also re-sampled at 8192 shots (random floor too). This gives B1/B2 at 8192 shots. The primary endpoints stay at the charter's 2048 shots.
 
+### Result of Amendment B (2026-12-15, test patients)
+
+Run with `python scripts/run_soft_quantum.py`. Files: `results/soft_quantum/test_summary.json`, `test_runs.csv`. 720 instances; 360 gate instances.
+
+**Primary endpoints (2048 shots):**
+
+| Endpoint | Difference (mm) | 95% CI | Verdict |
+|---|---|---|---|
+| B1 QAOA − exact soft | +0.050 | [0.010, 0.108] | **not shown equivalent** (±0.05 margin) |
+| B1 digitized anneal − exact soft | +0.041 | [0.016, 0.070] | **not shown equivalent** |
+| B2 QAOA − RANSAC-adaptive | +0.024 | [−0.021, 0.084] | ties |
+| B2 digitized anneal − RANSAC-adaptive | +0.014 | [−0.017, 0.048] | ties |
+| **B3 SA − RANSAC-adaptive (all 720)** | **−0.078** | **[−0.133, −0.035]** | **beats** (patient-clustered [−0.142, −0.028]; 10 of 12 patients) |
+
+- SA reached the exact soft optimum on all 720 instances, up to 80 variables.
+- The gate solvers matched the exact selection on 348 of 360 instances. The 12 misses are all at 16–18 qubits, where the best shot was the optimum for:
+  - QAOA: 72% (16 q) and 53% (18 q) of instances;
+  - digitized anneal: 97% and 56%.
+- Per-shot optimum rate at 18 qubits: QAOA 0.035%, digitized anneal 0.043%, random 0 (none in 2048 shots). The gate solvers are above the random floor at every size.
+
+**Secondary:**
+
+| Comparison | Difference (mm) | 95% CI | Verdict |
+|---|---|---|---|
+| QAOA, 8192 shots − exact soft | +0.001 | [−0.004, 0.006] | equivalent |
+| Digitized anneal, 8192 shots − exact soft | 0.000 | [0, 0] | equivalent (identical on all 360) |
+| **QAOA, 8192 shots − RANSAC-adaptive** | **−0.026** | **[−0.043, −0.009]** | **beats** |
+| **Digitized anneal, 8192 shots − RANSAC-adaptive** | **−0.027** | **[−0.043, −0.011]** | **beats** |
+| Exact soft − RANSAC-adaptive, gate subset | −0.027 | [−0.043, −0.011] | beats |
+| Random + descent, 2048 shots − exact soft | +0.467 | [0.257, 0.687] | — |
+| Random + descent, 8192 shots − exact soft | +0.104 | [0.050, 0.166] | — |
+| QAOA raw shot (no descent) − exact soft | +0.097 | [0.045, 0.163] | — |
+| Digitized anneal raw shot − exact soft | +0.047 | [0.014, 0.085] | — |
+
+**What this shows:**
+- At the pre-registered 2048 shots, gate-model QAOA and digitized anneal do **not** reliably reach the soft optimum at 16–18 qubits, so they only tie RANSAC there. This is the primary result, and it is reported as such.
+- Re-sampling the same circuits at 8192 shots fixes it: both then match the exact optimum and beat adaptive RANSAC on the gate-size instances. Random bitstrings with the same cleanup and 8192 shots do not (+0.10 mm). The quantum sampler is doing the work, not the descent.
+- The number of shots needed grows quickly with size: the per-shot optimum rate falls about 10× from 12 to 16 qubits.
+- SA, the classical counterpart of a quantum annealer, reaches the optimum at every size up to 80 variables. There it carries the full win over RANSAC.
+- Nothing here is a quantum speed-up. The exact MILP takes 81 ms and adaptive RANSAC 581 ms per instance. The simulated QAOA takes 23 s and the digitized anneal 8 s.
+
 Run with `python scripts/run_soft_quantum.py` (and `--calib`) and `python scripts/run_soft_noise.py`.
 
 ## Result against the charter (2026-11-05 benchmark)

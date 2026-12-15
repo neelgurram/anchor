@@ -147,18 +147,28 @@ def fig_soft_quantum():
         ys_shot = [np.mean([float(r["p_opt"]) for r in rows if r["solver"] == s and int(r["qubits"]) == m]) for m in sizes]
         ls = (0, (3, 2)) if s == "random" else "-"
         a.plot(sizes, ys_best, color=c, ls=ls, marker="o", label=lab, markeredgecolor="white", markeredgewidth=1)
-        b.plot(sizes, np.maximum(ys_shot, 1e-5), color=c, ls=ls, marker="o", label=lab, markeredgecolor="white",
-               markeredgewidth=1)
+        keep = [i for i, v in enumerate(ys_shot) if v > 0]      # a rate of 0 cannot sit on a log axis
+        b.plot([sizes[i] for i in keep], [ys_shot[i] for i in keep], color=c, ls=ls, marker="o", label=lab,
+               markeredgecolor="white", markeredgewidth=1)
+        zeros = [sizes[i] for i, v in enumerate(ys_shot) if v == 0]
+        if zeros:
+            b.annotate(f"{lab.split()[0]}: none in 2048 shots at {zeros[0]}–{zeros[-1]} qubits",
+                       (sizes[-1], 1.25e-4), ha="right", fontsize=5.8, color=MUTED)
+    for s, lab, c in series[:2]:
+        ys_hi = [np.mean([float(r["raw_opt_hi"]) for r in rows if r["solver"] == s and int(r["qubits"]) == m]) for m in sizes]
+        a.plot(sizes, ys_hi, color=c, ls=(0, (1, 1.2)), marker="o", mfc="white", markeredgecolor=c,
+               label=f"{lab.split(' (')[0]}, 8192 shots")
     a.set_ylim(-0.03, 1.05)
     a.set_ylabel("Instances: best shot is optimal")
     a.set_title("(a) Does the best shot hit the optimum?")
     b.set_yscale("log")
+    b.set_ylim(8e-5, 2)
     b.set_ylabel("Shots at the exact optimum")
     b.set_title("(b) Per-shot optimum rate")
     for ax in (a, b):
         ax.set_xticks(sizes)
         ax.set_xlabel("Qubits (soft QUBO variables)")
-    a.legend(loc="lower left")
+    a.legend(loc="lower left", fontsize=6)
     fig.tight_layout(w_pad=2.0)
     save(fig, "fig_soft_quantum")
     plt.close(fig)

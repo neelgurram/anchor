@@ -5,6 +5,12 @@ What this project does not do, and what we do not claim.
 ## No quantum advantage
 Exact classical maximum clique solves every instance here in milliseconds. At the sizes current hardware can run (≤ 24 variables), the quantum solvers are slower and no better than the classical exact answer. We claim a **correct mapping**, an **honest benchmark**, and a **measured gap**: `results/benchmark/summary.json → revisit_trigger` gives the two-qubit error rate a Heron-class device would need before a run at a given size is mostly error-free.
 
+The soft QUBO's win over RANSAC (Amendment A) comes from the **formulation**, solved by a classical exact MILP in about 80 ms. Gate-model solvers reproduce it only with enough shots:
+- at the pre-registered 2048 shots they missed the optimum on 12 of 360 instances (16–18 qubits) and tied RANSAC;
+- at 8192 shots they matched it (Amendment B).
+
+The shots needed grow quickly with size. Gate-model results are ideal-simulator results up to 18 qubits; the larger instances (24–80 variables) were solved only by SA and the exact MILP.
+
 ## The ultrasound matcher is simulated
 The landmarks are real. Each RESECT patient has expert-placed MRI and pre-resection ultrasound pairs. The **candidate matches** are generated around them:
 - the true partner, with 0.5 mm jitter, plus decoys;
