@@ -169,3 +169,30 @@ def test_adaptive_iters():
     from anchor.solvers.classical import adaptive_iters
     assert adaptive_iters(1) == 1
     assert adaptive_iters(2) == 35 and adaptive_iters(10) == 4603
+
+
+def test_greedy_descent_reaches_local_minimum():
+    from anchor.qubo import energies
+    from anchor.soft import build_soft_qubo
+    from anchor.solvers.soft_quantum import greedy_descent
+    case = load_case(list_cases()[0])
+    inst = make_instance(make_problem(case, n_used=4, k=3, outlier_rate=0.4, seed=1))
+    Q = build_soft_qubo(inst.problem, inst.w)
+    rng = np.random.default_rng(0)
+    for _ in range(20):
+        x0 = rng.random(len(Q)) < 0.5
+        x = greedy_descent(Q, x0)
+        assert energy(Q, x) <= energy(Q, x0) + 1e-12
+        flips = np.array([x ^ (np.arange(len(Q)) == i) for i in range(len(Q))])
+        assert (energies(Q, flips) >= energy(Q, x) - 1e-9).all()
+
+
+def test_soft_sampler_flags_optimum():
+    from anchor.solvers.soft_quantum import sa_soft, soft_problem
+    case = load_case(list_cases()[0])
+    inst = make_instance(make_problem(case, n_used=4, k=2, outlier_rate=0.4, seed=0))
+    Q, x_opt, E_opt = soft_problem(inst)
+    _, bE = brute_force(Q)
+    assert np.isclose(E_opt, bE)
+    r = sa_soft(Q, E_opt, num_reads=100, seed=0)
+    assert r.final_is_optimal and 0 < r.p_optimal <= 1

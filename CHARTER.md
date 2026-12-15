@@ -97,6 +97,62 @@ With the old fixed 500-iteration budget, RANSAC falls to 3.55 mm at k = 10.
 - It is still a simulated-matcher study: candidates are generated around real expert landmarks.
 - Wins are largest when each landmark has many candidates, as a real descriptor matcher produces. That is also where QUBOs get large: k = 10 with 8 landmarks gives 80 variables.
 
+## Amendment B: sampling and quantum solvers on the soft QUBO (pre-registered 2026-12-15, before any test-patient run)
+
+**Why:** Amendment A solved the soft+disp QUBO exactly with a classical MILP. Every quantum result so far (QAOA, digitized anneal, IBM hardware) was on the original max-clique QUBO. This amendment asks whether the solvers a quantum computer runs reach the soft QUBO's optimum, and whether the map they produce keeps the win over RANSAC.
+
+**Settings are the original charter's, unchanged.** Nothing was tuned for this amendment. The calibration patients (even case numbers) were run first only to check the pipeline end to end.
+
+**Solvers:**
+- **QAOA:** p = 3, CVaR α = 0.5, COBYLA (maxiter 80, rhobeg 0.2), starting from linear-ramp angles with Δ = 1.0, 2048 shots, ideal statevector simulator.
+- **Digitized anneal (LR-QAOA):** fixed linear ramp. (p, Δ) is chosen from p ∈ {3, 5, 8} and Δ ∈ {0.4, 0.7, 1.0, 1.3} by lowest mean energy on the simulator. This uses energy only, never labels. 2048 shots.
+- **SA:** dwave-samplers, 200 reads.
+- **Random floor:** 2048 uniform random bitstrings.
+
+**Selection rule (all samplers):**
+1. Take the lowest-energy shot.
+2. Apply greedy single-bit descent on the same QUBO until no flip lowers the energy.
+
+This is the soft-QUBO counterpart of the clique solvers' repair step. The raw shot (step 1 only) is also reported. **Random + descent is the control:** if it matches the quantum solvers, the descent did the work, and the paper says so.
+
+**Scoring a selection the warp cannot fit.** A raw shot can select points the thin-plate spline cannot fit (for example, coplanar points). The first calibration run crashed on one such shot. Rule, fixed before the test run: score that selection with a translation-only warp (the mean displacement of the selected matches), and count it as "degenerate" in the results.
+
+**Instances:** the Amendment A test sweep, unchanged (12 odd-numbered patients, 720 instances, 8–80 variables).
+- QAOA and digitized anneal run on every instance with ≤ 18 qubits. That is k = 2 (all n_used) and k = 3 with n_used ∈ {4, 6}: 360 instances. Statevector simulation limits the size.
+- SA and the random floor run on all 720.
+
+**Endpoints** (paired held-out TRE, 95% bootstrap CI; a patient-clustered CI is reported alongside):
+- **B1 (equivalence):** QAOA − exact soft+disp, and digitized anneal − exact soft+disp, on the 360 gate instances. "Matches the exact optimum" if the CI lies inside ±0.05 mm.
+- **B2:** QAOA − RANSAC-adaptive, and digitized anneal − RANSAC-adaptive, on the same 360. Beats / ties / loses, as in Amendment A.
+  - *Stated in advance:* on these small instances (k ≤ 3), Amendment A's exact effect was small (k = 2 tie, k = 3 −0.035 mm). B2 may therefore tie even if B1 holds.
+- **B3:** SA − RANSAC-adaptive on all 720.
+
+**Secondary:**
+- the random + descent control;
+- raw-shot TRE (no descent);
+- by size: the share of instances whose best shot is the exact optimum, and the per-shot optimum rate;
+- exact soft+disp − RANSAC-adaptive restricted to the 360 gate instances, for context.
+
+**Noise leg (descriptive, no hypothesis test):**
+- Instances: test patients, outlier rate 0.4, seed 0, (k, n_used) ∈ {(2, 4), (2, 6), (3, 4)}, i.e. 8 and 12 qubits; 36 instances.
+- Schedules: QAOA p = 1, anneal p = 2, and anneal deep (best of p = 3 or 5). Each is fixed on the ideal simulator, then run unchanged on the IBM Heron noise model (FakeMarrakesh).
+- Reported: per-shot optimum rate (ideal vs noisy vs random), best-shot-optimal rate, and TRE raw and after descent.
+
+**Interpretation rule, fixed now:** a quantum solver contributes beyond post-processing only where its per-shot optimum rate is above the random floor at the same size. Every result is reported whatever it shows.
+
+**Calibration run (even patients, 600 instances, 300 gate instances), shown for transparency.** These results were seen before this amendment was committed. No setting was changed because of them.
+- SA matched the exact soft optimum on all 600 instances.
+- The gate solvers' best shot was the exact optimum:
+  - on every instance at 8–12 qubits;
+  - at 16 / 18 qubits, QAOA 78% / 63% of instances and digitized anneal 98% / 70%.
+- The per-shot optimum rate at 18 qubits was about 0.05%. At 2048 shots that means roughly one optimal shot per run.
+- B1 on calibration: digitized anneal was equivalent to the exact optimum (+0.023 mm); QAOA was not (+0.044 mm, CI [0.021, 0.071]).
+- Random + descent was 0.65 mm worse than exact, so the descent alone does not explain the gate solvers' results.
+
+**One secondary added because of this (not a change to the primary):** the same tuned circuits, with no re-optimisation, are also re-sampled at 8192 shots (random floor too). This gives B1/B2 at 8192 shots. The primary endpoints stay at the charter's 2048 shots.
+
+Run with `python scripts/run_soft_quantum.py` (and `--calib`) and `python scripts/run_soft_noise.py`.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).
