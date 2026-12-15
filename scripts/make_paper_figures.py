@@ -188,16 +188,21 @@ def fig_soft_noise():
     for ax, m in zip(axes, sizes):
         ideal = [d[m][f"{k}_ideal"]["p_optimal"] for k, _ in modes]
         noisy = [d[m][f"{k}_noisy"]["p_optimal"] for k, _ in modes]
-        ax.bar(x - 0.19, ideal, 0.36, color=BLUE, label="Ideal simulator")
-        ax.bar(x + 0.19, noisy, 0.36, color=ORANGE, label="Heron noise model")
-        ax.axhline(d[m]["random_p_optimal"], color=GRAY, ls=(0, (3, 2)), lw=1, label="Random guessing")
+        for i in range(len(modes)):                       # ideal -> noisy, one arrow-free segment per solver
+            ax.plot([x[i] - 0.09, x[i] + 0.09], [ideal[i], noisy[i]], color=GRAY, lw=1, zorder=1)
+        ax.scatter(x - 0.09, ideal, s=34, color=BLUE, edgecolor="white", linewidth=1, zorder=3, label="Ideal simulator")
+        ax.scatter(x + 0.09, noisy, s=34, color=ORANGE, marker="D", edgecolor="white", linewidth=1, zorder=3,
+                   label="Heron noise model")
+        ax.axhline(d[m]["random_p_optimal"], color=GRAY, ls=(0, (3, 2)), lw=1, label="Random guessing", zorder=0)
         ax.set_xticks(x, [lab for _, lab in modes])
+        ax.set_xlim(-0.5, len(modes) - 0.5)
         ax.set_title(f"{m} qubits")
         ax.set_yscale("log")
         ax.grid(axis="x", visible=False)
     axes[0].set_ylabel("Shots at the exact optimum")
-    axes[0].legend(loc="upper right")
-    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, "fig_soft_noise")
     plt.close(fig)
 

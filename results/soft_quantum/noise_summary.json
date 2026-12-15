@@ -1,0 +1,2942 @@
+{
+ "generated": "2026-12-15 11:47",
+ "shots": 2000,
+ "noise_model": "AerSimulator.from_backend(FakeMarrakesh), IBM Heron r2 calibration snapshot",
+ "by_qubits": {
+  "8": {
+   "n": 12,
+   "random_p_optimal": 0.0030000000000000005,
+   "random_best_shot_optimal": 1.0,
+   "qaoa_p1_ideal": {
+    "p_optimal": 0.00020833333333333335,
+    "best_shot_optimal": 0.3333333333333333,
+    "tre_raw": 2.193859438343155,
+    "tre": 2.1349003705600706
+   },
+   "qaoa_p1_noisy": {
+    "p_optimal": 0.0006666666666666666,
+    "best_shot_optimal": 0.5,
+    "tre_raw": 2.192958197027225,
+    "tre": 2.1349003705600706
+   },
+   "qaoa_p1_two_qubit_gates": 79.66666666666667,
+   "anneal_shallow_ideal": {
+    "p_optimal": 0.014333333333333337,
+    "best_shot_optimal": 1.0,
+    "tre_raw": 2.1349003705600706,
+    "tre": 2.1349003705600706
+   },
+   "anneal_shallow_noisy": {
+    "p_optimal": 0.014000000000000004,
+    "best_shot_optimal": 1.0,
+    "tre_raw": 2.1349003705600706,
+    "tre": 2.1349003705600706
+   },
+   "anneal_shallow_two_qubit_gates": 173.16666666666666,
+   "anneal_deep_ideal": {
+    "p_optimal": 0.04654166666666667,
+    "best_shot_optimal": 1.0,
+    "tre_raw": 2.1349003705600706,
+    "tre": 2.1349003705600706
+   },
+   "anneal_deep_noisy": {
+    "p_optimal": 0.021541666666666664,
+    "best_shot_optimal": 1.0,
+    "tre_raw": 2.1349003705600706,
+    "tre": 2.1349003705600706
+   },
+   "anneal_deep_two_qubit_gates": 429.5833333333333
+  },
+  "12": {
+   "n": 24,
+   "random_p_optimal": 0.0005,
+   "random_best_shot_optimal": 1.0,
+   "qaoa_p1_ideal": {
+    "p_optimal": 0.0005625000000000001,
+    "best_shot_optimal": 0.5,
+    "tre_raw": 2.6581087031921546,
+    "tre": 2.5770611366807388
+   },
+   "qaoa_p1_noisy": {
+    "p_optimal": 0.0003125,
+    "best_shot_optimal": 0.4583333333333333,
+    "tre_raw": 2.9962366902776885,
+    "tre": 2.537489981781566
+   },
+   "qaoa_p1_two_qubit_gates": 213.20833333333334,
+   "anneal_shallow_ideal": {
+    "p_optimal": 0.002,
+    "best_shot_optimal": 0.9166666666666666,
+    "tre_raw": 2.6122635519990087,
+    "tre": 2.5182594404050476
+   },
+   "anneal_shallow_noisy": {
+    "p_optimal": 0.0011458333333333336,
+    "best_shot_optimal": 0.7916666666666666,
+    "tre_raw": 2.9491643634804503,
+    "tre": 2.5182594404050476
+   },
+   "anneal_shallow_two_qubit_gates": 502.1666666666667,
+   "anneal_deep_ideal": {
+    "p_optimal": 0.006625,
+    "best_shot_optimal": 1.0,
+    "tre_raw": 2.5182594404050476,
+    "tre": 2.5182594404050476
+   },
+   "anneal_deep_noisy": {
+    "p_optimal": 0.0015624999999999999,
+    "best_shot_optimal": 0.9583333333333334,
+    "tre_raw": 2.5077434386121795,
+    "tre": 2.5182594404050476
+   },
+   "anneal_deep_two_qubit_gates": 1313.0
+  }
+ },
+ "instances": [
+  {
+   "case_id": "Case1",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 173,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.44467782593059,
+      "best_shot_optimal": false,
+      "tre_raw": 2.0636042469580675,
+      "tre": 1.9291585171746966,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 5.660530975177634,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9291585171746966,
+      "tre": 1.9291585171746966,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 288,
+     "ideal": {
+      "p_optimal": 0.0125,
+      "mean_energy_gap": 3.2246697109395637,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9291585171746966,
+      "tre": 1.9291585171746966,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.014,
+      "mean_energy_gap": 3.558969141838453,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9291585171746966,
+      "tre": 1.9291585171746966,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 705,
+     "ideal": {
+      "p_optimal": 0.044,
+      "mean_energy_gap": 2.7802139070937577,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9291585171746966,
+      "tre": 1.9291585171746966,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.021,
+      "mean_energy_gap": 4.475918439994394,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9291585171746966,
+      "tre": 1.9291585171746966,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 10.693969466497988,
+    "best_shot_optimal": true,
+    "tre_raw": 1.9291585171746966,
+    "tre": 1.9291585171746966,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case1",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 206,
+     "depth": 309,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 5.957040019515411,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8412721224999724,
+      "tre": 1.8412721224999724,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 7.522862135400181,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8412721224999724,
+      "tre": 1.8412721224999724,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 503,
+     "depth": 693,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.370408615228331,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8412721224999724,
+      "tre": 1.8412721224999724,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 8.713734028571716,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8412721224999724,
+      "tre": 1.8412721224999724,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1293,
+     "depth": 1705,
+     "ideal": {
+      "p_optimal": 0.005,
+      "mean_energy_gap": 4.658934706616186,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8412721224999724,
+      "tre": 1.8412721224999724,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 13.1212655166534,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8412721224999724,
+      "tre": 1.8412721224999724,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 24.623834145585498,
+    "best_shot_optimal": true,
+    "tre_raw": 1.8412721224999724,
+    "tre": 1.8412721224999724,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case1",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 209,
+     "depth": 316,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.470500711991952,
+      "best_shot_optimal": false,
+      "tre_raw": 1.6785635401156094,
+      "tre": 2.0781079444382446,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.773974680828415,
+      "best_shot_optimal": false,
+      "tre_raw": 2.223255961406343,
+      "tre": 2.0781079444382446,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 522,
+     "depth": 733,
+     "ideal": {
+      "p_optimal": 0.0035,
+      "mean_energy_gap": 4.100506642003039,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0781079444382446,
+      "tre": 2.0781079444382446,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 6.581613812344276,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0781079444382446,
+      "tre": 2.0781079444382446,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1368,
+     "depth": 1617,
+     "ideal": {
+      "p_optimal": 0.0075,
+      "mean_energy_gap": 3.6536647871285624,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0781079444382446,
+      "tre": 2.0781079444382446,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 10.382328358389335,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0781079444382446,
+      "tre": 2.0781079444382446,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.581887046698657,
+    "best_shot_optimal": true,
+    "tre_raw": 2.0781079444382446,
+    "tre": 2.0781079444382446,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case3",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 172,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.651197464177378,
+      "best_shot_optimal": false,
+      "tre_raw": 2.193698346066908,
+      "tre": 2.0315410910551917,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.749523975713833,
+      "best_shot_optimal": false,
+      "tre_raw": 2.193698346066908,
+      "tre": 2.0315410910551917,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 292,
+     "ideal": {
+      "p_optimal": 0.012,
+      "mean_energy_gap": 3.2601864575674635,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0315410910551917,
+      "tre": 2.0315410910551917,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.014,
+      "mean_energy_gap": 3.6461665693840297,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0315410910551917,
+      "tre": 2.0315410910551917,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 702,
+     "ideal": {
+      "p_optimal": 0.0445,
+      "mean_energy_gap": 2.808072214292504,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0315410910551917,
+      "tre": 2.0315410910551917,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0205,
+      "mean_energy_gap": 4.404072186178726,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0315410910551917,
+      "tre": 2.0315410910551917,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 10.571142919704018,
+    "best_shot_optimal": true,
+    "tre_raw": 2.0315410910551917,
+    "tre": 2.0315410910551917,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case3",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 206,
+     "depth": 311,
+     "ideal": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 5.816719626523283,
+      "best_shot_optimal": true,
+      "tre_raw": 2.881226564983709,
+      "tre": 2.881226564983709,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 7.623169526505651,
+      "best_shot_optimal": true,
+      "tre_raw": 2.881226564983709,
+      "tre": 2.881226564983709,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 503,
+     "depth": 686,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.3974152241174504,
+      "best_shot_optimal": false,
+      "tre_raw": 3.94886904398762,
+      "tre": 2.881226564983709,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 8.999721980587015,
+      "best_shot_optimal": true,
+      "tre_raw": 2.881226564983709,
+      "tre": 2.881226564983709,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1293,
+     "depth": 1710,
+     "ideal": {
+      "p_optimal": 0.0045,
+      "mean_energy_gap": 4.788547986643916,
+      "best_shot_optimal": true,
+      "tre_raw": 2.881226564983709,
+      "tre": 2.881226564983709,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 13.558333439577986,
+      "best_shot_optimal": true,
+      "tre_raw": 2.881226564983709,
+      "tre": 2.881226564983709,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.687797794524382,
+    "best_shot_optimal": true,
+    "tre_raw": 2.881226564983709,
+    "tre": 2.881226564983709,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case3",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 209,
+     "depth": 311,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.724985187146502,
+      "best_shot_optimal": false,
+      "tre_raw": 1.946276425651738,
+      "tre": 2.0419092265537873,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 6.933990016130467,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0419092265537873,
+      "tre": 2.0419092265537873,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 522,
+     "depth": 725,
+     "ideal": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 4.22016015175623,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0419092265537873,
+      "tre": 2.0419092265537873,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 6.837123584417913,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0419092265537873,
+      "tre": 2.0419092265537873,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1368,
+     "depth": 1608,
+     "ideal": {
+      "p_optimal": 0.0065,
+      "mean_energy_gap": 3.8936103500336747,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0419092265537873,
+      "tre": 2.0419092265537873,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 10.583455762457106,
+      "best_shot_optimal": true,
+      "tre_raw": 2.0419092265537873,
+      "tre": 2.0419092265537873,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 27.6014667146796,
+    "best_shot_optimal": true,
+    "tre_raw": 2.0419092265537873,
+    "tre": 2.0419092265537873,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case5",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 170,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.729641561586072,
+      "best_shot_optimal": false,
+      "tre_raw": 1.9112916287336055,
+      "tre": 1.9233083100262598,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.899134164392216,
+      "best_shot_optimal": false,
+      "tre_raw": 1.9112916287336055,
+      "tre": 1.9233083100262598,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 289,
+     "ideal": {
+      "p_optimal": 0.0145,
+      "mean_energy_gap": 3.115154753758258,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9233083100262598,
+      "tre": 1.9233083100262598,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.014,
+      "mean_energy_gap": 3.543692606955983,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9233083100262598,
+      "tre": 1.9233083100262598,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 701,
+     "ideal": {
+      "p_optimal": 0.048,
+      "mean_energy_gap": 2.67973474998047,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9233083100262598,
+      "tre": 1.9233083100262598,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.021,
+      "mean_energy_gap": 4.382723775255419,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9233083100262598,
+      "tre": 1.9233083100262598,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 10.575602334937521,
+    "best_shot_optimal": true,
+    "tre_raw": 1.9233083100262598,
+    "tre": 1.9233083100262598,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case5",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 206,
+     "depth": 319,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 6.318684041136233,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2183926652608292,
+      "tre": 2.2183926652608292,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 8.009578861614688,
+      "best_shot_optimal": false,
+      "tre_raw": 12.150825152598467,
+      "tre": 2.2183926652608292,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 503,
+     "depth": 683,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.26949205422428,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2183926652608292,
+      "tre": 2.2183926652608292,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 8.670872450324266,
+      "best_shot_optimal": false,
+      "tre_raw": 12.150825152598467,
+      "tre": 2.2183926652608292,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1293,
+     "depth": 1714,
+     "ideal": {
+      "p_optimal": 0.007,
+      "mean_energy_gap": 4.579348065667803,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2183926652608292,
+      "tre": 2.2183926652608292,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 12.593727723289856,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2183926652608292,
+      "tre": 2.2183926652608292,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 23.29940021579159,
+    "best_shot_optimal": true,
+    "tre_raw": 2.2183926652608292,
+    "tre": 2.2183926652608292,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case5",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 209,
+     "depth": 319,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.831166121327565,
+      "best_shot_optimal": false,
+      "tre_raw": 2.2533087202263395,
+      "tre": 1.7659319512579588,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 7.234872598746631,
+      "best_shot_optimal": false,
+      "tre_raw": 1.791110582095407,
+      "tre": 1.7659319512579588,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 522,
+     "depth": 735,
+     "ideal": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 4.060209713374677,
+      "best_shot_optimal": true,
+      "tre_raw": 1.7659319512579588,
+      "tre": 1.7659319512579588,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 6.67898256990093,
+      "best_shot_optimal": true,
+      "tre_raw": 1.7659319512579588,
+      "tre": 1.7659319512579588,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1368,
+     "depth": 1618,
+     "ideal": {
+      "p_optimal": 0.0075,
+      "mean_energy_gap": 3.6769920981731827,
+      "best_shot_optimal": true,
+      "tre_raw": 1.7659319512579588,
+      "tre": 1.7659319512579588,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 10.617226275473357,
+      "best_shot_optimal": true,
+      "tre_raw": 1.7659319512579588,
+      "tre": 1.7659319512579588,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 27.519109573828892,
+    "best_shot_optimal": true,
+    "tre_raw": 1.7659319512579588,
+    "tre": 1.7659319512579588,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case7",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 85,
+     "depth": 189,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 5.159341442928135,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9623738767590782,
+      "tre": 1.9623738767590782,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 5.226892728973369,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9623738767590782,
+      "tre": 1.9623738767590782,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 192,
+     "depth": 349,
+     "ideal": {
+      "p_optimal": 0.0195,
+      "mean_energy_gap": 2.7531094207287623,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9623738767590782,
+      "tre": 1.9623738767590782,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0115,
+      "mean_energy_gap": 3.3951629255193225,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9623738767590782,
+      "tre": 1.9623738767590782,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 463,
+     "depth": 690,
+     "ideal": {
+      "p_optimal": 0.0465,
+      "mean_energy_gap": 2.262704912719585,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9623738767590782,
+      "tre": 1.9623738767590782,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0235,
+      "mean_energy_gap": 3.444308645319764,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9623738767590782,
+      "tre": 1.9623738767590782,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 8.705491046430245,
+    "best_shot_optimal": true,
+    "tre_raw": 1.9623738767590782,
+    "tre": 1.9623738767590782,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case7",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 206,
+     "depth": 315,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.894294534826347,
+      "best_shot_optimal": true,
+      "tre_raw": 3.5555346705753617,
+      "tre": 3.5555346705753617,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 7.549343631079988,
+      "best_shot_optimal": true,
+      "tre_raw": 3.5555346705753617,
+      "tre": 3.5555346705753617,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 503,
+     "depth": 686,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.246478918844099,
+      "best_shot_optimal": true,
+      "tre_raw": 3.5555346705753617,
+      "tre": 3.5555346705753617,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 8.639163032872421,
+      "best_shot_optimal": false,
+      "tre_raw": 5.560555571401072,
+      "tre": 3.5555346705753617,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1293,
+     "depth": 1712,
+     "ideal": {
+      "p_optimal": 0.006,
+      "mean_energy_gap": 4.5812035879484085,
+      "best_shot_optimal": true,
+      "tre_raw": 3.5555346705753617,
+      "tre": 3.5555346705753617,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 12.6831445946755,
+      "best_shot_optimal": true,
+      "tre_raw": 3.5555346705753617,
+      "tre": 3.5555346705753617,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 23.57049149565806,
+    "best_shot_optimal": true,
+    "tre_raw": 3.5555346705753617,
+    "tre": 3.5555346705753617,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case7",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 209,
+     "depth": 307,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.446412364047912,
+      "best_shot_optimal": false,
+      "tre_raw": 1.963495127576128,
+      "tre": 1.6793871220472694,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.551286154417884,
+      "best_shot_optimal": false,
+      "tre_raw": 2.1409201150837145,
+      "tre": 2.1409201150837145,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 522,
+     "depth": 736,
+     "ideal": {
+      "p_optimal": 0.0035,
+      "mean_energy_gap": 3.8901548747707,
+      "best_shot_optimal": true,
+      "tre_raw": 1.6793871220472694,
+      "tre": 1.6793871220472694,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 6.600554087701457,
+      "best_shot_optimal": true,
+      "tre_raw": 1.6793871220472694,
+      "tre": 1.6793871220472694,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1368,
+     "depth": 1618,
+     "ideal": {
+      "p_optimal": 0.0075,
+      "mean_energy_gap": 3.5187063852325458,
+      "best_shot_optimal": true,
+      "tre_raw": 1.6793871220472694,
+      "tre": 1.6793871220472694,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 9.96158529637462,
+      "best_shot_optimal": true,
+      "tre_raw": 1.6793871220472694,
+      "tre": 1.6793871220472694,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 24.07426241300266,
+    "best_shot_optimal": true,
+    "tre_raw": 1.6793871220472694,
+    "tre": 1.6793871220472694,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case13",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 174,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.11277771706514,
+      "best_shot_optimal": false,
+      "tre_raw": 3.086947272986274,
+      "tre": 3.093575085492056,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.297848410163839,
+      "best_shot_optimal": true,
+      "tre_raw": 3.093575085492056,
+      "tre": 3.093575085492056,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 287,
+     "ideal": {
+      "p_optimal": 0.012,
+      "mean_energy_gap": 3.2403886425140804,
+      "best_shot_optimal": true,
+      "tre_raw": 3.093575085492056,
+      "tre": 3.093575085492056,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0145,
+      "mean_energy_gap": 3.684903855605911,
+      "best_shot_optimal": true,
+      "tre_raw": 3.093575085492056,
+      "tre": 3.093575085492056,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 703,
+     "ideal": {
+      "p_optimal": 0.0465,
+      "mean_energy_gap": 2.7543111856283238,
+      "best_shot_optimal": true,
+      "tre_raw": 3.093575085492056,
+      "tre": 3.093575085492056,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0205,
+      "mean_energy_gap": 4.532593894929419,
+      "best_shot_optimal": true,
+      "tre_raw": 3.093575085492056,
+      "tre": 3.093575085492056,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 11.034393766114565,
+    "best_shot_optimal": true,
+    "tre_raw": 3.093575085492056,
+    "tre": 3.093575085492056,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case13",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 222,
+     "depth": 333,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 5.535553955215547,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8714547044315613,
+      "tre": 1.8714547044315613,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 7.342276808681495,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8714547044315613,
+      "tre": 1.8714547044315613,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 490,
+     "depth": 652,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 4.896474676373185,
+      "best_shot_optimal": false,
+      "tre_raw": 3.059910903682715,
+      "tre": 1.8714547044315613,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 7.365858827012121,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8714547044315613,
+      "tre": 1.8714547044315613,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1265,
+     "depth": 1414,
+     "ideal": {
+      "p_optimal": 0.004,
+      "mean_energy_gap": 4.358090192653515,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8714547044315613,
+      "tre": 1.8714547044315613,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 10.330545070012809,
+      "best_shot_optimal": true,
+      "tre_raw": 1.8714547044315613,
+      "tre": 1.8714547044315613,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 23.347640156129746,
+    "best_shot_optimal": true,
+    "tre_raw": 1.8714547044315613,
+    "tre": 1.8714547044315613,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case13",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 209,
+     "depth": 311,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.969757410812626,
+      "best_shot_optimal": false,
+      "tre_raw": 4.064493732874869,
+      "tre": 3.7917578153515787,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.993295394787252,
+      "best_shot_optimal": false,
+      "tre_raw": 3.2622162068041534,
+      "tre": 3.2587685199569565,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 522,
+     "depth": 717,
+     "ideal": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 3.996608844501517,
+      "best_shot_optimal": true,
+      "tre_raw": 3.2587685199569565,
+      "tre": 3.2587685199569565,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 6.539267354916618,
+      "best_shot_optimal": true,
+      "tre_raw": 3.2587685199569565,
+      "tre": 3.2587685199569565,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1368,
+     "depth": 1612,
+     "ideal": {
+      "p_optimal": 0.0095,
+      "mean_energy_gap": 3.618048414746562,
+      "best_shot_optimal": true,
+      "tre_raw": 3.2587685199569565,
+      "tre": 3.2587685199569565,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 10.124000911290567,
+      "best_shot_optimal": true,
+      "tre_raw": 3.2587685199569565,
+      "tre": 3.2587685199569565,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.664163493316117,
+    "best_shot_optimal": true,
+    "tre_raw": 3.2587685199569565,
+    "tre": 3.2587685199569565,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case15",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 173,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 5.733463952582608,
+      "best_shot_optimal": true,
+      "tre_raw": 2.241700346169877,
+      "tre": 2.241700346169877,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.0587722635355865,
+      "best_shot_optimal": false,
+      "tre_raw": 2.3031295497444138,
+      "tre": 2.241700346169877,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 287,
+     "ideal": {
+      "p_optimal": 0.0155,
+      "mean_energy_gap": 3.0915570801511105,
+      "best_shot_optimal": true,
+      "tre_raw": 2.241700346169877,
+      "tre": 2.241700346169877,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.015,
+      "mean_energy_gap": 3.4963659135755663,
+      "best_shot_optimal": true,
+      "tre_raw": 2.241700346169877,
+      "tre": 2.241700346169877,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 701,
+     "ideal": {
+      "p_optimal": 0.0475,
+      "mean_energy_gap": 2.699524876757188,
+      "best_shot_optimal": true,
+      "tre_raw": 2.241700346169877,
+      "tre": 2.241700346169877,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.02,
+      "mean_energy_gap": 4.396503969657915,
+      "best_shot_optimal": true,
+      "tre_raw": 2.241700346169877,
+      "tre": 2.241700346169877,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 10.28222033565829,
+    "best_shot_optimal": true,
+    "tre_raw": 2.241700346169877,
+    "tre": 2.241700346169877,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case15",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 206,
+     "depth": 318,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.711328428106623,
+      "best_shot_optimal": true,
+      "tre_raw": 1.91362107076723,
+      "tre": 1.91362107076723,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 7.227475421131327,
+      "best_shot_optimal": true,
+      "tre_raw": 1.91362107076723,
+      "tre": 1.91362107076723,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 503,
+     "depth": 689,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.289594167473895,
+      "best_shot_optimal": true,
+      "tre_raw": 1.91362107076723,
+      "tre": 1.91362107076723,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 8.62807637160902,
+      "best_shot_optimal": true,
+      "tre_raw": 1.91362107076723,
+      "tre": 1.91362107076723,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1293,
+     "depth": 1712,
+     "ideal": {
+      "p_optimal": 0.0075,
+      "mean_energy_gap": 4.607613992516863,
+      "best_shot_optimal": true,
+      "tre_raw": 1.91362107076723,
+      "tre": 1.91362107076723,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 12.961138260493819,
+      "best_shot_optimal": true,
+      "tre_raw": 1.91362107076723,
+      "tre": 1.91362107076723,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 23.631416104359733,
+    "best_shot_optimal": true,
+    "tre_raw": 1.91362107076723,
+    "tre": 1.91362107076723,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case15",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 209,
+     "depth": 311,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.479068133318381,
+      "best_shot_optimal": false,
+      "tre_raw": 2.3946895739236904,
+      "tre": 2.2752752276969797,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.549994055013409,
+      "best_shot_optimal": false,
+      "tre_raw": 2.2478741489756784,
+      "tre": 2.2752752276969797,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 522,
+     "depth": 717,
+     "ideal": {
+      "p_optimal": 0.0035,
+      "mean_energy_gap": 4.0868402968400535,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2752752276969797,
+      "tre": 2.2752752276969797,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 6.380080623841845,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2752752276969797,
+      "tre": 2.2752752276969797,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1368,
+     "depth": 1606,
+     "ideal": {
+      "p_optimal": 0.008,
+      "mean_energy_gap": 3.7145519721760443,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2752752276969797,
+      "tre": 2.2752752276969797,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 10.239814090763293,
+      "best_shot_optimal": true,
+      "tre_raw": 2.2752752276969797,
+      "tre": 2.2752752276969797,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 24.885331407257766,
+    "best_shot_optimal": true,
+    "tre_raw": 2.2752752276969797,
+    "tre": 2.2752752276969797,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case17",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 85,
+     "depth": 189,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.972396406462822,
+      "best_shot_optimal": false,
+      "tre_raw": 2.011996855812654,
+      "tre": 2.073317259591679,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.020649667098011,
+      "best_shot_optimal": false,
+      "tre_raw": 2.011996855812654,
+      "tre": 2.073317259591679,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 192,
+     "depth": 346,
+     "ideal": {
+      "p_optimal": 0.0125,
+      "mean_energy_gap": 3.08410176975473,
+      "best_shot_optimal": true,
+      "tre_raw": 2.073317259591679,
+      "tre": 2.073317259591679,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0155,
+      "mean_energy_gap": 3.668021096384264,
+      "best_shot_optimal": true,
+      "tre_raw": 2.073317259591679,
+      "tre": 2.073317259591679,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 463,
+     "depth": 691,
+     "ideal": {
+      "p_optimal": 0.0485,
+      "mean_energy_gap": 2.621991983287863,
+      "best_shot_optimal": true,
+      "tre_raw": 2.073317259591679,
+      "tre": 2.073317259591679,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0275,
+      "mean_energy_gap": 3.8120159322344906,
+      "best_shot_optimal": true,
+      "tre_raw": 2.073317259591679,
+      "tre": 2.073317259591679,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 10.105086033292984,
+    "best_shot_optimal": true,
+    "tre_raw": 2.073317259591679,
+    "tre": 2.073317259591679,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case17",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 236,
+     "depth": 361,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 5.196112955792396,
+      "best_shot_optimal": true,
+      "tre_raw": 3.9765784623766662,
+      "tre": 3.9765784623766662,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 6.878411647122729,
+      "best_shot_optimal": true,
+      "tre_raw": 3.9765784623766662,
+      "tre": 3.9765784623766662,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 520,
+     "depth": 823,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 4.711118152637621,
+      "best_shot_optimal": true,
+      "tre_raw": 3.9765784623766662,
+      "tre": 3.9765784623766662,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 8.082983877566559,
+      "best_shot_optimal": false,
+      "tre_raw": 3.7125012381785796,
+      "tre": 3.9765784623766662,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1382,
+     "depth": 1681,
+     "ideal": {
+      "p_optimal": 0.006,
+      "mean_energy_gap": 4.098463113464357,
+      "best_shot_optimal": true,
+      "tre_raw": 3.9765784623766662,
+      "tre": 3.9765784623766662,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 12.195551364699957,
+      "best_shot_optimal": true,
+      "tre_raw": 3.9765784623766662,
+      "tre": 3.9765784623766662,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 24.367567820449477,
+    "best_shot_optimal": true,
+    "tre_raw": 3.9765784623766662,
+    "tre": 3.9765784623766662,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case17",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 211,
+     "depth": 304,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 5.836387215578583,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9471534286007655,
+      "tre": 1.9471534286007655,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.517306893315583,
+      "best_shot_optimal": false,
+      "tre_raw": 2.0958533120814717,
+      "tre": 1.9471534286007655,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 495,
+     "depth": 645,
+     "ideal": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 4.009196476001795,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9471534286007655,
+      "tre": 1.9471534286007655,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 6.312292179449153,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9471534286007655,
+      "tre": 1.9471534286007655,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1237,
+     "depth": 1404,
+     "ideal": {
+      "p_optimal": 0.0085,
+      "mean_energy_gap": 3.6468792159086614,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9471534286007655,
+      "tre": 1.9471534286007655,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 8.71498121876069,
+      "best_shot_optimal": true,
+      "tre_raw": 1.9471534286007655,
+      "tre": 1.9471534286007655,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 27.56804860548707,
+    "best_shot_optimal": true,
+    "tre_raw": 1.9471534286007655,
+    "tre": 1.9471534286007655,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case19",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 168,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 5.892954367231363,
+      "best_shot_optimal": true,
+      "tre_raw": 2.339269413591008,
+      "tre": 2.339269413591008,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 6.180054715006479,
+      "best_shot_optimal": true,
+      "tre_raw": 2.339269413591008,
+      "tre": 2.339269413591008,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 292,
+     "ideal": {
+      "p_optimal": 0.013,
+      "mean_energy_gap": 3.014581381847182,
+      "best_shot_optimal": true,
+      "tre_raw": 2.339269413591008,
+      "tre": 2.339269413591008,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.015,
+      "mean_energy_gap": 3.3980516599180106,
+      "best_shot_optimal": true,
+      "tre_raw": 2.339269413591008,
+      "tre": 2.339269413591008,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 702,
+     "ideal": {
+      "p_optimal": 0.0455,
+      "mean_energy_gap": 2.5045257939607493,
+      "best_shot_optimal": true,
+      "tre_raw": 2.339269413591008,
+      "tre": 2.339269413591008,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.02,
+      "mean_energy_gap": 4.34702722323473,
+      "best_shot_optimal": true,
+      "tre_raw": 2.339269413591008,
+      "tre": 2.339269413591008,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 10.101474916357885,
+    "best_shot_optimal": true,
+    "tre_raw": 2.339269413591008,
+    "tre": 2.339269413591008,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case19",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 206,
+     "depth": 310,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.759882340417414,
+      "best_shot_optimal": false,
+      "tre_raw": 3.3583081876705743,
+      "tre": 3.927333039264481,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 7.330911723176274,
+      "best_shot_optimal": false,
+      "tre_raw": 3.3583081876705743,
+      "tre": 3.927333039264481,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 503,
+     "depth": 692,
+     "ideal": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 5.315487451709014,
+      "best_shot_optimal": true,
+      "tre_raw": 3.927333039264481,
+      "tre": 3.927333039264481,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 8.822009586994922,
+      "best_shot_optimal": true,
+      "tre_raw": 3.927333039264481,
+      "tre": 3.927333039264481,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1293,
+     "depth": 1710,
+     "ideal": {
+      "p_optimal": 0.0065,
+      "mean_energy_gap": 4.6720604803556505,
+      "best_shot_optimal": true,
+      "tre_raw": 3.927333039264481,
+      "tre": 3.927333039264481,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 12.902603529817014,
+      "best_shot_optimal": true,
+      "tre_raw": 3.927333039264481,
+      "tre": 3.927333039264481,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 23.858397852630123,
+    "best_shot_optimal": true,
+    "tre_raw": 3.927333039264481,
+    "tre": 3.927333039264481,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case19",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 239,
+     "depth": 345,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.825171307345364,
+      "best_shot_optimal": false,
+      "tre_raw": 2.918533667104194,
+      "tre": 2.918533667104194,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.775897302808536,
+      "best_shot_optimal": false,
+      "tre_raw": 2.2736067043881856,
+      "tre": 2.330307220071939,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 458,
+     "depth": 560,
+     "ideal": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 3.9665982191731417,
+      "best_shot_optimal": true,
+      "tre_raw": 2.330307220071939,
+      "tre": 2.330307220071939,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 6.155502191421827,
+      "best_shot_optimal": true,
+      "tre_raw": 2.330307220071939,
+      "tre": 2.330307220071939,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1276,
+     "depth": 1475,
+     "ideal": {
+      "p_optimal": 0.012,
+      "mean_energy_gap": 3.6090359856993572,
+      "best_shot_optimal": true,
+      "tre_raw": 2.330307220071939,
+      "tre": 2.330307220071939,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 11.501843688607558,
+      "best_shot_optimal": true,
+      "tre_raw": 2.330307220071939,
+      "tre": 2.330307220071939,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.27061253194025,
+    "best_shot_optimal": true,
+    "tre_raw": 2.330307220071939,
+    "tre": 2.330307220071939,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case21",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 171,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.754287698613936,
+      "best_shot_optimal": false,
+      "tre_raw": 1.5775944137195899,
+      "tre": 1.577577201096175,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 5.990077896828764,
+      "best_shot_optimal": true,
+      "tre_raw": 1.577577201096175,
+      "tre": 1.577577201096175,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 290,
+     "ideal": {
+      "p_optimal": 0.0145,
+      "mean_energy_gap": 3.009738580994978,
+      "best_shot_optimal": true,
+      "tre_raw": 1.577577201096175,
+      "tre": 1.577577201096175,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.012,
+      "mean_energy_gap": 3.5340575245822277,
+      "best_shot_optimal": true,
+      "tre_raw": 1.577577201096175,
+      "tre": 1.577577201096175,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 705,
+     "ideal": {
+      "p_optimal": 0.0445,
+      "mean_energy_gap": 2.596465734998822,
+      "best_shot_optimal": true,
+      "tre_raw": 1.577577201096175,
+      "tre": 1.577577201096175,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0225,
+      "mean_energy_gap": 4.2449821311984,
+      "best_shot_optimal": true,
+      "tre_raw": 1.577577201096175,
+      "tre": 1.577577201096175,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 9.823068642536477,
+    "best_shot_optimal": true,
+    "tre_raw": 1.577577201096175,
+    "tre": 1.577577201096175,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case21",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 206,
+     "depth": 308,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 5.801754781688708,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4760157643687535,
+      "tre": 3.4760157643687535,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 7.440368473503038,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4760157643687535,
+      "tre": 3.4760157643687535,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 503,
+     "depth": 685,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 5.426104128849466,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4760157643687535,
+      "tre": 3.4760157643687535,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 8.786273859958579,
+      "best_shot_optimal": false,
+      "tre_raw": 3.2236317213399146,
+      "tre": 3.4760157643687535,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1293,
+     "depth": 1711,
+     "ideal": {
+      "p_optimal": 0.004,
+      "mean_energy_gap": 4.84837072653946,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4760157643687535,
+      "tre": 3.4760157643687535,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 13.026844930262815,
+      "best_shot_optimal": false,
+      "tre_raw": 3.2236317213399146,
+      "tre": 3.4760157643687535,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 24.92255052028191,
+    "best_shot_optimal": true,
+    "tre_raw": 3.4760157643687535,
+    "tre": 3.4760157643687535,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case21",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 203,
+     "depth": 276,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.461238286155673,
+      "best_shot_optimal": false,
+      "tre_raw": 2.1239450177381034,
+      "tre": 2.1239450177381034,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.342122729827035,
+      "best_shot_optimal": false,
+      "tre_raw": 1.9304030789695874,
+      "tre": 1.833920049548392,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 465,
+     "depth": 569,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 4.0119522553232105,
+      "best_shot_optimal": true,
+      "tre_raw": 1.833920049548392,
+      "tre": 1.833920049548392,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 6.3295146320810405,
+      "best_shot_optimal": true,
+      "tre_raw": 1.833920049548392,
+      "tre": 1.833920049548392,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1347,
+     "depth": 1643,
+     "ideal": {
+      "p_optimal": 0.0085,
+      "mean_energy_gap": 3.666631173997116,
+      "best_shot_optimal": true,
+      "tre_raw": 1.833920049548392,
+      "tre": 1.833920049548392,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 10.588597343755596,
+      "best_shot_optimal": true,
+      "tre_raw": 1.833920049548392,
+      "tre": 1.833920049548392,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.763224763731944,
+    "best_shot_optimal": true,
+    "tre_raw": 1.833920049548392,
+    "tre": 1.833920049548392,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case23",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 174,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.3266564798957585,
+      "best_shot_optimal": false,
+      "tre_raw": 2.8302924561483898,
+      "tre": 2.520696805703002,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.420657465458895,
+      "best_shot_optimal": true,
+      "tre_raw": 2.520696805703002,
+      "tre": 2.520696805703002,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 291,
+     "ideal": {
+      "p_optimal": 0.011,
+      "mean_energy_gap": 3.0384827961954155,
+      "best_shot_optimal": true,
+      "tre_raw": 2.520696805703002,
+      "tre": 2.520696805703002,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.014,
+      "mean_energy_gap": 3.4774213821927336,
+      "best_shot_optimal": true,
+      "tre_raw": 2.520696805703002,
+      "tre": 2.520696805703002,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 705,
+     "ideal": {
+      "p_optimal": 0.0455,
+      "mean_energy_gap": 2.5499058720841474,
+      "best_shot_optimal": true,
+      "tre_raw": 2.520696805703002,
+      "tre": 2.520696805703002,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0195,
+      "mean_energy_gap": 4.272059747913433,
+      "best_shot_optimal": true,
+      "tre_raw": 2.520696805703002,
+      "tre": 2.520696805703002,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 9.837578715026948,
+    "best_shot_optimal": true,
+    "tre_raw": 2.520696805703002,
+    "tre": 2.520696805703002,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case23",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 222,
+     "depth": 309,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 6.856464571131655,
+      "best_shot_optimal": true,
+      "tre_raw": 1.5821682153795986,
+      "tre": 1.5821682153795986,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 8.322146803742136,
+      "best_shot_optimal": false,
+      "tre_raw": 2.6727371926506103,
+      "tre": 1.5821682153795986,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 500,
+     "depth": 653,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.369464869975838,
+      "best_shot_optimal": true,
+      "tre_raw": 1.5821682153795986,
+      "tre": 1.5821682153795986,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 8.806701146658533,
+      "best_shot_optimal": true,
+      "tre_raw": 1.5821682153795986,
+      "tre": 1.5821682153795986,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1203,
+     "depth": 1345,
+     "ideal": {
+      "p_optimal": 0.007,
+      "mean_energy_gap": 4.654045624277144,
+      "best_shot_optimal": true,
+      "tre_raw": 1.5821682153795986,
+      "tre": 1.5821682153795986,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 10.261406887411082,
+      "best_shot_optimal": true,
+      "tre_raw": 1.5821682153795986,
+      "tre": 1.5821682153795986,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 24.74627750996619,
+    "best_shot_optimal": true,
+    "tre_raw": 1.5821682153795986,
+    "tre": 1.5821682153795986,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case23",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 209,
+     "depth": 323,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.803848949543818,
+      "best_shot_optimal": false,
+      "tre_raw": 2.4662042886323206,
+      "tre": 2.363864643852174,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.908378417283415,
+      "best_shot_optimal": false,
+      "tre_raw": 2.630393112085995,
+      "tre": 2.363864643852174,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 522,
+     "depth": 734,
+     "ideal": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 4.068096718531722,
+      "best_shot_optimal": true,
+      "tre_raw": 2.363864643852174,
+      "tre": 2.363864643852174,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 6.664659258407894,
+      "best_shot_optimal": true,
+      "tre_raw": 2.363864643852174,
+      "tre": 2.363864643852174,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1368,
+     "depth": 1615,
+     "ideal": {
+      "p_optimal": 0.0075,
+      "mean_energy_gap": 3.639170508359358,
+      "best_shot_optimal": true,
+      "tre_raw": 2.363864643852174,
+      "tre": 2.363864643852174,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 10.231005278076337,
+      "best_shot_optimal": true,
+      "tre_raw": 2.363864643852174,
+      "tre": 2.363864643852174,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.573106579063413,
+    "best_shot_optimal": true,
+    "tre_raw": 2.363864643852174,
+    "tre": 2.363864643852174,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case25",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 84,
+     "depth": 165,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.289330561186333,
+      "best_shot_optimal": false,
+      "tre_raw": 2.7900739400290315,
+      "tre": 2.6088160769184485,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.503762594493352,
+      "best_shot_optimal": false,
+      "tre_raw": 2.4941438104499016,
+      "tre": 2.6088160769184485,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 182,
+     "depth": 320,
+     "ideal": {
+      "p_optimal": 0.0175,
+      "mean_energy_gap": 3.0648166969222954,
+      "best_shot_optimal": true,
+      "tre_raw": 2.6088160769184485,
+      "tre": 2.6088160769184485,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0135,
+      "mean_energy_gap": 3.530633784955969,
+      "best_shot_optimal": true,
+      "tre_raw": 2.6088160769184485,
+      "tre": 2.6088160769184485,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 494,
+     "depth": 842,
+     "ideal": {
+      "p_optimal": 0.047,
+      "mean_energy_gap": 2.671790146480888,
+      "best_shot_optimal": true,
+      "tre_raw": 2.6088160769184485,
+      "tre": 2.6088160769184485,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.023,
+      "mean_energy_gap": 4.273252357276695,
+      "best_shot_optimal": true,
+      "tre_raw": 2.6088160769184485,
+      "tre": 2.6088160769184485,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 10.871104167414899,
+    "best_shot_optimal": true,
+    "tre_raw": 2.6088160769184485,
+    "tre": 2.6088160769184485,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case25",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 225,
+     "depth": 326,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 4.919489127053078,
+      "best_shot_optimal": true,
+      "tre_raw": 4.030583234333356,
+      "tre": 4.030583234333356,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 6.467775887569621,
+      "best_shot_optimal": true,
+      "tre_raw": 4.030583234333356,
+      "tre": 4.030583234333356,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 504,
+     "depth": 642,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 4.851833084730524,
+      "best_shot_optimal": true,
+      "tre_raw": 4.030583234333356,
+      "tre": 4.030583234333356,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 8.267142294751892,
+      "best_shot_optimal": false,
+      "tre_raw": 2.9513092672065993,
+      "tre": 4.030583234333356,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1299,
+     "depth": 1399,
+     "ideal": {
+      "p_optimal": 0.0035,
+      "mean_energy_gap": 4.2115485040368075,
+      "best_shot_optimal": true,
+      "tre_raw": 4.030583234333356,
+      "tre": 4.030583234333356,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 9.113389773265746,
+      "best_shot_optimal": true,
+      "tre_raw": 4.030583234333356,
+      "tre": 4.030583234333356,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 22.019390091229425,
+    "best_shot_optimal": true,
+    "tre_raw": 4.030583234333356,
+    "tre": 4.030583234333356,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case25",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 229,
+     "depth": 347,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.231742611202883,
+      "best_shot_optimal": false,
+      "tre_raw": 3.7534089784472355,
+      "tre": 2.687433359425059,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 6.4879392804306955,
+      "best_shot_optimal": false,
+      "tre_raw": 2.641993628933842,
+      "tre": 2.687433359425059,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 516,
+     "depth": 677,
+     "ideal": {
+      "p_optimal": 0.005,
+      "mean_energy_gap": 3.7408092802338935,
+      "best_shot_optimal": true,
+      "tre_raw": 2.687433359425059,
+      "tre": 2.687433359425059,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0025,
+      "mean_energy_gap": 6.5916938386879895,
+      "best_shot_optimal": true,
+      "tre_raw": 2.687433359425059,
+      "tre": 2.687433359425059,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1224,
+     "depth": 1317,
+     "ideal": {
+      "p_optimal": 0.0055,
+      "mean_energy_gap": 3.417275065139989,
+      "best_shot_optimal": true,
+      "tre_raw": 2.687433359425059,
+      "tre": 2.687433359425059,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.003,
+      "mean_energy_gap": 7.886163261355891,
+      "best_shot_optimal": true,
+      "tre_raw": 2.687433359425059,
+      "tre": 2.687433359425059,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.400449703754077,
+    "best_shot_optimal": true,
+    "tre_raw": 2.687433359425059,
+    "tre": 2.687433359425059,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case27",
+   "k": 2,
+   "n_used": 4,
+   "qubits": 8,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 78,
+     "depth": 175,
+     "ideal": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 5.342262604733158,
+      "best_shot_optimal": true,
+      "tre_raw": 1.3174704631433727,
+      "tre": 1.3174704631433727,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.329075828442166,
+      "best_shot_optimal": false,
+      "tre_raw": 1.9785872737032044,
+      "tre": 1.3174704631433727,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 168,
+     "depth": 291,
+     "ideal": {
+      "p_optimal": 0.0175,
+      "mean_energy_gap": 3.057912050752768,
+      "best_shot_optimal": true,
+      "tre_raw": 1.3174704631433727,
+      "tre": 1.3174704631433727,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.015,
+      "mean_energy_gap": 3.5053104909102246,
+      "best_shot_optimal": true,
+      "tre_raw": 1.3174704631433727,
+      "tre": 1.3174704631433727,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 415,
+     "depth": 704,
+     "ideal": {
+      "p_optimal": 0.0505,
+      "mean_energy_gap": 2.639400390484057,
+      "best_shot_optimal": true,
+      "tre_raw": 1.3174704631433727,
+      "tre": 1.3174704631433727,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0195,
+      "mean_energy_gap": 4.280351611107756,
+      "best_shot_optimal": true,
+      "tre_raw": 1.3174704631433727,
+      "tre": 1.3174704631433727,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.003,
+    "mean_energy_gap": 9.786559226496898,
+    "best_shot_optimal": true,
+    "tre_raw": 1.3174704631433727,
+    "tre": 1.3174704631433727,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case27",
+   "k": 2,
+   "n_used": 6,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 201,
+     "depth": 308,
+     "ideal": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 5.799583485205083,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4206008948843385,
+      "tre": 3.4206008948843385,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 7.664208833262406,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4206008948843385,
+      "tre": 3.4206008948843385,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 469,
+     "depth": 553,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 5.497864543905816,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4206008948843385,
+      "tre": 3.4206008948843385,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 8.196322275746716,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4206008948843385,
+      "tre": 3.4206008948843385,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1306,
+     "depth": 1672,
+     "ideal": {
+      "p_optimal": 0.002,
+      "mean_energy_gap": 4.750001520116592,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4206008948843385,
+      "tre": 3.4206008948843385,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 13.53898215953152,
+      "best_shot_optimal": true,
+      "tre_raw": 3.4206008948843385,
+      "tre": 3.4206008948843385,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 24.80545592121424,
+    "best_shot_optimal": true,
+    "tre_raw": 3.4206008948843385,
+    "tre": 3.4206008948843385,
+    "degenerate_raw": 0
+   }
+  },
+  {
+   "case_id": "Case27",
+   "k": 3,
+   "n_used": 4,
+   "qubits": 12,
+   "methods": {
+    "qaoa_p1": {
+     "layers": 1,
+     "two_qubit_gates": 224,
+     "depth": 305,
+     "ideal": {
+      "p_optimal": 0.0,
+      "mean_energy_gap": 5.48809122796192,
+      "best_shot_optimal": false,
+      "tre_raw": 2.1587798181887674,
+      "tre": 1.4813864671457566,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0005,
+      "mean_energy_gap": 6.260848069105638,
+      "best_shot_optimal": true,
+      "tre_raw": 1.4813864671457566,
+      "tre": 1.4813864671457566,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_shallow": {
+     "layers": 2,
+     "two_qubit_gates": 460,
+     "depth": 519,
+     "ideal": {
+      "p_optimal": 0.001,
+      "mean_energy_gap": 3.85657180497005,
+      "best_shot_optimal": true,
+      "tre_raw": 1.4813864671457566,
+      "tre": 1.4813864671457566,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0035,
+      "mean_energy_gap": 5.712867975746412,
+      "best_shot_optimal": true,
+      "tre_raw": 1.4813864671457566,
+      "tre": 1.4813864671457566,
+      "degenerate_raw": 0
+     }
+    },
+    "anneal_deep": {
+     "layers": 5,
+     "two_qubit_gates": 1346,
+     "depth": 1734,
+     "ideal": {
+      "p_optimal": 0.0075,
+      "mean_energy_gap": 3.5338158107987727,
+      "best_shot_optimal": true,
+      "tre_raw": 1.4813864671457566,
+      "tre": 1.4813864671457566,
+      "degenerate_raw": 0
+     },
+     "noisy": {
+      "p_optimal": 0.0015,
+      "mean_energy_gap": 11.232616564894645,
+      "best_shot_optimal": true,
+      "tre_raw": 1.4813864671457566,
+      "tre": 1.4813864671457566,
+      "degenerate_raw": 0
+     }
+    }
+   },
+   "random": {
+    "p_optimal": 0.0005,
+    "mean_energy_gap": 25.96395680727072,
+    "best_shot_optimal": true,
+    "tre_raw": 1.4813864671457566,
+    "tre": 1.4813864671457566,
+    "degenerate_raw": 0
+   }
+  }
+ ],
+ "runtime_s": 3598
+}

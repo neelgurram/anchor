@@ -88,6 +88,26 @@ Source: `results/soft_quantum/test_summary.json`, CHARTER.md Amendment B.
 3. "The shot budget needed grows quickly with size: the per-shot optimum rate falls by about 10× per 4 qubits."
 4. "Simulated annealing, the classical analogue of a quantum annealer, reaches the optimum at every size up to 80 variables. This motivates annealing hardware for clinical-size instances."
 
+**Noise leg** (`results/soft_quantum/noise_summary.json`, `paper/figures/fig_soft_noise.pdf`):
+- Setup: FakeMarrakesh (IBM Heron r2) noise model; test patients, outlier rate 0.4, seed 0; 12 instances at 8 qubits and 24 at 12 qubits; 2000 shots.
+- Per-shot optimum rate, ideal → noisy (random floor in brackets):
+
+| Solver (2-qubit gates at 8 q / 12 q) | 8 qubits [random 0.30%] | 12 qubits [random 0.05%] |
+|---|---|---|
+| QAOA p = 1 (80 / 213) | 0.02% → 0.07% | 0.056% → 0.031% |
+| Digitized anneal p = 2 (173 / 502) | 1.43% → 1.40% | 0.20% → 0.11% |
+| Digitized anneal, deep (430 / 1313) | 4.65% → 2.15% | 0.66% → 0.16% |
+
+- Best shot = optimum under noise:
+  - deep anneal: 100% of instances at 8 q, 96% at 12 q;
+  - shallow anneal: 100% at 8 q, 79% at 12 q;
+  - QAOA p = 1: 50% at 8 q, 46% at 12 q.
+- How to read it:
+  - Under Heron noise, both annealing schedules stay above the random floor at 8 and 12 qubits.
+  - The deep schedule loses about 4× at 12 qubits, against about 2× for the shallow one, so the gap narrows as circuits get deeper.
+  - QAOA p = 1 is at or **below** random. Its optimised state concentrates on near-optimal but wrong bitstrings, and noise pushes it back toward uniform, which here slightly helps at 8 qubits.
+  - Same pattern as the clique-QUBO hardware study: the annealing schedule is the right gate-model choice; one-layer QAOA is not.
+
 **Calibration patients** (seen before the test run, for transparency):
 - B1: digitized anneal +0.023 (equivalent); QAOA +0.044 [0.021, 0.071].
 - B3: SA − RANSAC-adaptive −0.036 [−0.077, −0.005].

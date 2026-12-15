@@ -190,6 +190,7 @@ Run with `python scripts/run_soft_quantum.py`. Files: `results/soft_quantum/test
 - Re-sampling the same circuits at 8192 shots fixes it: both then match the exact optimum and beat adaptive RANSAC on the gate-size instances. Random bitstrings with the same cleanup and 8192 shots do not (+0.10 mm). The quantum sampler is doing the work, not the descent.
 - The number of shots needed grows quickly with size: the per-shot optimum rate falls about 10× from 12 to 16 qubits.
 - SA, the classical counterpart of a quantum annealer, reaches the optimum at every size up to 80 variables. There it carries the full win over RANSAC.
+- Noise leg (Heron noise model, 8 and 12 qubits, `results/soft_quantum/noise_summary.json`): both digitized-anneal schedules stay above the random floor under noise; the deep one drops about 4× at 12 qubits. QAOA p = 1 sits at or below the random floor, ideal or noisy.
 - Nothing here is a quantum speed-up. The exact MILP takes 81 ms and adaptive RANSAC 581 ms per instance. The simulated QAOA takes 23 s and the digitized anneal 8 s.
 
 Run with `python scripts/run_soft_quantum.py` (and `--calib`) and `python scripts/run_soft_noise.py`.
