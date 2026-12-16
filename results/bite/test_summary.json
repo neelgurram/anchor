@@ -1,0 +1,309 @@
+{
+ "split": "bite_external",
+ "patients": [
+  "BITE01",
+  "BITE02",
+  "BITE03",
+  "BITE04",
+  "BITE05",
+  "BITE06",
+  "BITE07",
+  "BITE08",
+  "BITE09",
+  "BITE10",
+  "BITE11",
+  "BITE12",
+  "BITE13",
+  "BITE14"
+ ],
+ "settings": {
+  "GRID_MM": 1.0,
+  "MRI_SEQ": "FLAIR",
+  "MIND_SIGMA": 1.0,
+  "FOV_ERODE_MM": 6.0,
+  "KP_MODE": "grid",
+  "KP_RANK": "ratio",
+  "KP_SPACING_MM": 8.0,
+  "KP_POOL": 20,
+  "KP_CANDIDATES": 60,
+  "KP_SIGMA": 1.5,
+  "SEARCH_MM": 12.0,
+  "PATCH_MM": 8.0,
+  "CAND_SPACING_MM": 3.0,
+  "PROXY_TOL_MM": 3.0
+ },
+ "instances_run": 375,
+ "instances_skipped": 3,
+ "mean_tre": {
+  "uncorrected": 4.1798,
+  "naive": 10.5375,
+  "ransac_adaptive": 5.7357,
+  "soft_disp": 5.3312,
+  "sa": 5.3312
+ },
+ "primary": {
+  "C1_soft_vs_ransac_adaptive": {
+   "mean_diff_mm": -0.4045,
+   "ci95": [
+    -0.7791,
+    -0.0552
+   ],
+   "ci95_patient_clustered": [
+    -0.7366,
+    -0.123
+   ],
+   "n": 375,
+   "better": 95,
+   "worse": 75,
+   "same": 205,
+   "verdict": "beats",
+   "verdict_rule": "patient-clustered CI"
+  }
+ },
+ "C2_by_k": {
+  "2": {
+   "mean_diff_mm": -0.0909,
+   "ci95": [
+    -0.4088,
+    0.205
+   ],
+   "ci95_patient_clustered": [
+    -0.4578,
+    0.228
+   ],
+   "n": 126,
+   "better": 28,
+   "worse": 21,
+   "same": 77,
+   "verdict": "ties",
+   "verdict_rule": "patient-clustered CI"
+  },
+  "3": {
+   "mean_diff_mm": -0.2158,
+   "ci95": [
+    -0.7891,
+    0.2782
+   ],
+   "ci95_patient_clustered": [
+    -0.5875,
+    0.1489
+   ],
+   "n": 126,
+   "better": 29,
+   "worse": 21,
+   "same": 76,
+   "verdict": "ties",
+   "verdict_rule": "patient-clustered CI"
+  },
+  "5": {
+   "mean_diff_mm": -0.9193,
+   "ci95": [
+    -1.8824,
+    -0.0492
+   ],
+   "ci95_patient_clustered": [
+    -1.7054,
+    -0.2813
+   ],
+   "n": 123,
+   "better": 38,
+   "worse": 33,
+   "same": 52,
+   "verdict": "beats",
+   "verdict_rule": "patient-clustered CI"
+  }
+ },
+ "C3_sa_vs_exact_soft": {
+  "mean_diff_mm": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "ci95_patient_clustered": [
+   0.0,
+   0.0
+  ],
+  "n": 375,
+  "better": 0,
+  "worse": 0,
+  "same": 375,
+  "verdict": "equivalent",
+  "verdict_rule": "patient-clustered CI"
+ },
+ "secondary": {
+  "soft_vs_uncorrected": {
+   "mean_diff_mm": 1.1514,
+   "ci95": [
+    0.7945,
+    1.5402
+   ],
+   "ci95_patient_clustered": [
+    -0.1956,
+    2.5566
+   ],
+   "n": 375,
+   "better": 154,
+   "worse": 221,
+   "same": 0,
+   "verdict": "ties",
+   "verdict_rule": "patient-clustered CI"
+  },
+  "ransac_adaptive_vs_uncorrected": {
+   "mean_diff_mm": 1.5559,
+   "ci95": [
+    1.1312,
+    2.0076
+   ],
+   "ci95_patient_clustered": [
+    0.2459,
+    3.0318
+   ],
+   "n": 375,
+   "better": 153,
+   "worse": 222,
+   "same": 0,
+   "verdict": "loses",
+   "verdict_rule": "patient-clustered CI"
+  },
+  "naive_vs_uncorrected": {
+   "mean_diff_mm": 6.3577,
+   "ci95": [
+    5.2538,
+    7.6537
+   ],
+   "ci95_patient_clustered": [
+    2.5419,
+    11.1027
+   ],
+   "n": 375,
+   "better": 80,
+   "worse": 295,
+   "same": 0,
+   "verdict": "loses",
+   "verdict_rule": "patient-clustered CI"
+  },
+  "soft_vs_naive": {
+   "mean_diff_mm": -5.2063,
+   "ci95": [
+    -6.3726,
+    -4.242
+   ],
+   "ci95_patient_clustered": [
+    -9.1347,
+    -2.2017
+   ],
+   "n": 375,
+   "better": 252,
+   "worse": 21,
+   "same": 102,
+   "verdict": "beats",
+   "verdict_rule": "patient-clustered CI"
+  }
+ },
+ "patients_soft_better_than_ransac": 10,
+ "per_patient_mean_tre": {
+  "BITE01": {
+   "uncorrected": 4.9304,
+   "naive": 30.0825,
+   "ransac_adaptive": 10.8491,
+   "soft_disp": 9.3357,
+   "sa": 9.3357
+  },
+  "BITE02": {
+   "uncorrected": 6.3013,
+   "naive": 6.349,
+   "ransac_adaptive": 4.8621,
+   "soft_disp": 4.8721,
+   "sa": 4.8721
+  },
+  "BITE03": {
+   "uncorrected": 9.3769,
+   "naive": 9.473,
+   "ransac_adaptive": 7.4933,
+   "soft_disp": 5.7269,
+   "sa": 5.7269
+  },
+  "BITE04": {
+   "uncorrected": 3.9335,
+   "naive": 5.253,
+   "ransac_adaptive": 2.8791,
+   "soft_disp": 3.0133,
+   "sa": 3.0133
+  },
+  "BITE05": {
+   "uncorrected": 2.6194,
+   "naive": 4.1048,
+   "ransac_adaptive": 4.0383,
+   "soft_disp": 3.859,
+   "sa": 3.859
+  },
+  "BITE06": {
+   "uncorrected": 2.2975,
+   "naive": 4.7301,
+   "ransac_adaptive": 4.7337,
+   "soft_disp": 4.1687,
+   "sa": 4.1687
+  },
+  "BITE07": {
+   "uncorrected": 3.0435,
+   "naive": 23.3034,
+   "ransac_adaptive": 10.7846,
+   "soft_disp": 10.3004,
+   "sa": 10.3004
+  },
+  "BITE08": {
+   "uncorrected": 3.7488,
+   "naive": 6.36,
+   "ransac_adaptive": 5.9245,
+   "soft_disp": 5.7936,
+   "sa": 5.7936
+  },
+  "BITE09": {
+   "uncorrected": 5.0871,
+   "naive": 3.2048,
+   "ransac_adaptive": 3.1529,
+   "soft_disp": 3.094,
+   "sa": 3.094
+  },
+  "BITE10": {
+   "uncorrected": 2.9897,
+   "naive": 10.2633,
+   "ransac_adaptive": 4.3313,
+   "soft_disp": 4.0705,
+   "sa": 4.0705
+  },
+  "BITE11": {
+   "uncorrected": 1.5167,
+   "naive": 5.9714,
+   "ransac_adaptive": 4.8193,
+   "soft_disp": 4.2397,
+   "sa": 4.2397
+  },
+  "BITE12": {
+   "uncorrected": 3.6971,
+   "naive": 5.9388,
+   "ransac_adaptive": 4.9862,
+   "soft_disp": 5.2394,
+   "sa": 5.2394
+  },
+  "BITE13": {
+   "uncorrected": 5.1498,
+   "naive": 11.1608,
+   "ransac_adaptive": 5.8489,
+   "soft_disp": 6.2126,
+   "sa": 6.2126
+  },
+  "BITE14": {
+   "uncorrected": 3.7718,
+   "naive": 20.8189,
+   "ransac_adaptive": 5.5135,
+   "soft_disp": 4.7005,
+   "sa": 4.7005
+  }
+ },
+ "sa_reached_exact_optimum": 1.0,
+ "proxy_hit_rate_mean": 0.4303,
+ "failed_patients": {},
+ "mri_sequence": "T1 (gadolinium), BITE has no FLAIR",
+ "runtime_s": 79
+}

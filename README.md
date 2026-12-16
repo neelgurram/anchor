@@ -27,6 +27,7 @@ The table covers 264 paired instances: 8–16 qubits, 20–40% bad matches, 95% 
 - **Quantum vs exact:** QAOA and digitized annealing match exact max clique (paired difference −0.02 ± 0.06 mm). Per shot they are far behind simulated annealing: at 16 qubits, QAOA hits the optimum on 0.07% of shots against 79% for simulated annealing.
 - **RANSAC beats the clique formulation** by 0.17 ± 0.12 mm. Its global rigid check is stricter than pairwise distance agreement. We report this as found (CHARTER.md).
 - **Update (Dec 2026): on REAL ultrasound–MRI matches** (block matching, held-out patients, pre-registered as CHARTER.md Amendment C), the soft QUBO beats adaptive RANSAC: TRE 2.75 vs 3.25 mm, −0.50 mm [−0.83, −0.23] clustered by patient, 9 of 12 patients.
+- **External test (BITE, 14 patients, a second hospital, no tuning):** soft QUBO again beats adaptive RANSAC (−0.40 mm [−0.74, −0.12]), but the RESECT-tuned matcher transfers poorly and neither method beats leaving the map uncorrected there (CHARTER.md Amendment D).
 - **Update (Dec 2026): the soft-consistency QUBO beats adaptive RANSAC (simulated matches).** It uses graded pair penalties instead of a hard ban. On 720 held-out test instances (12 patients, pre-registered, CHARTER.md Amendment A):
   - mean TRE 2.09 mm vs 2.17 mm;
   - paired difference −0.078 mm, 95% CI [−0.136, −0.034].

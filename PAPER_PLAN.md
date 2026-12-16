@@ -59,7 +59,9 @@ Not realistic with this work: Nature, Science, PRX Quantum, npj Quantum Informat
    - More instances.
    - Raw and DD+twirling interleaved in one session, to remove the drift confound.
    - Report error bars.
-5. **A second dataset** (BITE or ReMIND) to show the method generalizes beyond RESECT.
+5. **DONE 2026-12-16: second dataset (BITE, Amendment D).** Soft beats RANSAC (−0.40 mm [−0.74, −0.12]); the matcher does not transfer, so no method beats "no correction" there. ReMIND has no MRI–US landmarks.
+
+   Original: **A second dataset** (BITE or ReMIND) to show the method generalizes beyond RESECT.
 
 ## 4. Related work to cite (verify each before citing)
 

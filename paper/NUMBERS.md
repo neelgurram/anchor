@@ -64,6 +64,23 @@ Source: `results/realmatch/test_summary.json`, CHARTER.md Amendment C. The setti
 
 **How to say it:** "On real ultrasound–MRI matches from held-out patients, the soft-consistency QUBO reduced target registration error by 0.50 mm relative to adaptive RANSAC (95% CI 0.23–0.83 mm, clustered by patient), and simulated annealing on the same QUBO reached the exact optimum on every instance."
 
+## Amendment D: external test on BITE (second hospital, 14 patients, no tuning)
+Source: `results/bite/test_summary.json`, CHARTER.md Amendment D. The pipeline was frozen on RESECT. BITE MRI is T1, because BITE has no FLAIR.
+
+| Method | Mean TRE (mm) |
+|---|---|
+| No correction | 4.18 |
+| Naive | 10.54 |
+| Adaptive RANSAC | 5.74 |
+| **Soft QUBO** | **5.33** |
+| SA | 5.33 (identical on all 375) |
+
+- **D1 soft − RANSAC: −0.40 mm [−0.74, −0.12] (patient-clustered), 10 of 14 patients.** It holds when any one patient is left out.
+- **By k:** k = 5 beats (−0.92); k = 2 and k = 3 tie, same direction.
+- **Caveat that must be in the paper:** the RESECT-tuned matcher transfers poorly. Its best candidate was right only 43% of the time. So on BITE every correction is worse than doing nothing on average (RANSAC +1.56 mm, significant; soft +1.15 mm, not significant). Here the soft QUBO wins by degrading less under bad matches.
+
+**How to say it:** "In an external test on a second centre's data (BITE, 14 patients) with the pipeline frozen on RESECT, the soft-consistency QUBO again outperformed adaptive RANSAC (−0.40 mm, 95% CI −0.74 to −0.12). However, the RESECT-tuned matcher transferred poorly, and neither method improved on the uncorrected alignment, so site-specific matching remains necessary."
+
 ## Amendment B: quantum and sampling solvers on the soft QUBO (test patients)
 Source: `results/soft_quantum/test_summary.json`, CHARTER.md Amendment B.
 - Scope: 720 instances. QAOA and digitized anneal ran on the 360 instances with ≤ 18 qubits (ideal statevector simulator).

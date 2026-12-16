@@ -307,6 +307,35 @@ Scoring uses the combined file `NN_all.tag`, with every landmark held out.
 
 **Stated in advance:** with 14 patients the CI will be wide. A same-direction effect whose CI includes 0 is reported as "ties, same direction", not as a win.
 
+### Result of Amendment D (2026-12-16, BITE, all 14 patients, run once)
+
+Run with `python scripts/run_bite.py` on the frozen Amendment C code; readers in d012f94. Files: `results/bite/test_summary.json`, `test_runs.csv`. 375 instances; 3 skipped (BITE12, too few keypoints); no patient failed.
+- Four MRIs (patients 4, 7, 8, 9) were MINC2. `h5py` was installed so that all 14 could be read, before the run. The volume and landmark geometry was checked on every patient before matching, and no result was seen before the run.
+
+| Method | Mean TRE (mm) |
+|---|---|
+| No correction | 4.18 |
+| Naive top-1 | 10.54 |
+| Adaptive RANSAC | 5.74 |
+| **Soft QUBO** | **5.33** |
+| SA on the soft QUBO | 5.33 (identical on all 375) |
+
+| Endpoint | Difference (mm) | Patient-clustered 95% CI | Verdict |
+|---|---|---|---|
+| **D1 soft − RANSAC-adaptive** | **−0.40** | **[−0.74, −0.12]** | **beats**; 10 of 14 patients; 95 better / 75 worse / 205 same |
+| D2, k = 2 | −0.09 | [−0.46, 0.23] | ties |
+| D2, k = 3 | −0.22 | [−0.59, 0.15] | ties |
+| D2, k = 5 | −0.92 | [−1.71, −0.28] | beats |
+| D3 SA − exact soft | 0.00 | [0, 0] | equivalent |
+| Soft − no correction | +1.15 | [−0.20, 2.56] | ties |
+| RANSAC − no correction | +1.56 | [0.25, 3.03] | **loses** |
+| Naive − no correction | +6.36 | [2.54, 11.10] | loses |
+
+**What this shows:**
+- **The comparison carries over to a second site.** Soft QUBO beats adaptive RANSAC on BITE as on RESECT, and stays below zero when any one patient is left out (worst −0.30 [−0.59, −0.06]).
+- **The matcher does not carry over.** It was frozen on RESECT FLAIR and is run here on T1, with a different ultrasound system and Talairach-resampled images. Its best candidate was right for only 43% of keypoints (61% on RESECT). With these matches, every correction is worse than no correction on average: RANSAC significantly, the soft QUBO not significantly.
+- So on BITE the soft QUBO's advantage is **robustness to a bad matcher** (less harm), not a better map. The paper must say this plainly. A matcher designed for T1 and this ultrasound system, plus a "don't update" rule, are the obvious next steps. Neither was tried, because Amendment D forbids tuning on BITE.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).
