@@ -336,6 +336,66 @@ Run with `python scripts/run_bite.py` on the frozen Amendment C code; readers in
 - **The matcher does not carry over.** It was frozen on RESECT FLAIR and is run here on T1, with a different ultrasound system and Talairach-resampled images. Its best candidate was right for only 43% of keypoints (61% on RESECT). With these matches, every correction is worse than no correction on average: RANSAC significantly, the soft QUBO not significantly.
 - So on BITE the soft QUBO's advantage is **robustness to a bad matcher** (less harm), not a better map. The paper must say this plainly. A matcher designed for T1 and this ultrasound system, plus a "don't update" rule, are the obvious next steps. Neither was tried, because Amendment D forbids tuning on BITE.
 
+## Amendment E: harder problems and stronger baselines (stage 1 pre-registered 2026-12-16, before any Amendment E comparison run)
+
+**Why:** C and D show that the soft QUBO beats adaptive RANSAC, and that the gap was largest at the most candidates per keypoint (k = 5). A journal reviewer will ask two things:
+- does the advantage grow as the matching gets more ambiguous?
+- does it hold against the strongest robust methods, not only plain RANSAC?
+
+**Prediction, stated before any run:** the soft QUBO beats adaptive RANSAC, MAGSAC++ and maximum clique, and its gap over RANSAC is larger at k = 10 than at k = 5. Whatever happens is reported.
+
+**New code (none of it touches the C/D results; with the new settings off, the matcher output on RESECT is bit-identical):**
+- `backend/anchor/solvers/robust.py`:
+  - **MAGSAC++** (Barath et al., CVPR 2020), written from the paper for the same rigid model and 3-sample budget as adaptive RANSAC. It scores by the marginalised MAGSAC++ loss, then refines with σ-consensus++ (10 IRLS steps). OpenCV has no 3-D rigid version.
+  - **Maximum-weight clique** on the distance-consistency graph, solved exactly by MILP. This is the inlier-selection step of TEASER++ (Yang et al., T-RO 2021) and the hard version of our QUBO. It was checked equal to the existing exact enumerator on calibration instances.
+- `realmatch.CAND_PAD`: the matcher keeps its local minima first, unchanged and in the same order, then pads up to k with the lowest-cost positions more than 3 mm from every chosen one. The frozen matcher yields only about 2–5 local minima per keypoint, so k = 8–10 is impossible without this.
+- `KP_POOL = 30` (was 20). The ratio-ranked pool is a superset, needed for N = 20.
+
+**Design log (calibration patients only, `scripts/realmatch_e_survey.py`, proxy truth):**
+- Hit@k (the true match among the k candidates):
+  - ranks 1–12: 0.69 at k = 5, 0.73 at k = 10;
+  - ranks 13–20: 0.59 at k = 5, 0.62 at k = 10;
+  - ranks 21–30: 0.49 at k = 5, 0.54 at k = 10.
+- So doubling k adds about 4 points of recall and about twice as many wrong candidates. Larger k is a genuinely harder, more ambiguous problem.
+- Timing on Case2 at N = 20, k = 10: RANSAC 1.4 s, MAGSAC++ 1.2 s, max-clique MILP 15 s, soft MILP 14 s.
+
+**Data:**
+- **Calibration:** RESECT even-numbered cases only.
+- **Test:** RESECT odd-numbered cases (12) plus BITE Group 2 (14), so 26 patients.
+- **Disclosure:** these test patients were used in C and D at N ≤ 12, k ≤ 5, with a 20-keypoint pool. The sizes, padding, pool and two baselines here have never been run on them.
+- BITE uses T1 MRI and the Amendment D readers.
+
+**Instances:** N ∈ {12, 16, 20} × k ∈ {5, 8, 10} × seeds 0–2, so 27 per patient and 702 in all. Instances the matcher cannot fill are skipped and counted.
+
+**Methods and their one tuned knob each (chosen on calibration only):**
+
+| Method | Knob | Grid (default in bold) |
+|---|---|---|
+| Adaptive RANSAC | inlier threshold × | 0.75, **1**, 1.5, 2 |
+| MAGSAC++ | outer threshold × | 0.75, **1**, 1.5, 2 |
+| Max-weight clique | consistency tolerance × | 0.75, **1**, 1.5, 2 |
+| Soft QUBO (exact MILP) | match-score weight α in w = 1 + α·score | **0.05**, 0.25, 0.5, 1.0 |
+
+- **Abstain rule, same for every method:** if a method keeps fewer than m_min matches, the map is left uncorrected. m_min ∈ {**0** (off), 3, 4, 5, 6} is chosen per method on calibration.
+- **Selection rule:** for each method, take the knob and m_min with the lowest mean TRE over all calibration instances. A tie goes to the default.
+- **Stage 2:** the chosen values and the code commit are written here and committed before the test run. The test is then run once.
+- The untuned (default) version of every method is also reported, as a secondary.
+- SA and the quantum samplers are not part of E. At up to 200 variables they are outside the gate-simulator range, and B already covers them.
+
+**Endpoints (tuned vs tuned; TRE on all expert landmarks; patient-clustered bootstrap over the 26 test patients; Bonferroni over E1–E4, so 98.75% CIs):**
+- **E1:** soft − adaptive RANSAC.
+- **E2:** soft − MAGSAC++.
+- **E3:** soft − max-weight clique.
+- **E4, scaling:** (soft − RANSAC at k = 10) − (soft − RANSAC at k = 5). Below 0 means the gap grows with ambiguity.
+
+The verdict is "beats" if the whole CI is below 0, "loses" if above 0, otherwise "ties". As in D, a same-direction CI that includes 0 is "ties, same direction", not a win.
+
+**Secondary:**
+- each endpoint per dataset (RESECT, BITE), per k and per N;
+- untuned versions;
+- every method vs no correction;
+- abstention rates and wall time.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).

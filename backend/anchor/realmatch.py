@@ -45,6 +45,7 @@ KP_CANDIDATES = 60     # detections passed to the ratio ranking
 SEARCH_MM = 12.0       # half-width of the ultrasound search window
 PATCH_MM = 8.0         # half-width of the descriptor patch compared
 CAND_SPACING_MM = 3.0  # candidates of one keypoint must be at least this far apart
+CAND_PAD = False      # Amendment E only: pad beyond the local minima (off = frozen Amendment C/D matcher)
 PROXY_TOL_MM = 3.0     # diagnostics only: a candidate within this of the expert field is "true"
 
 
@@ -193,7 +194,25 @@ def match_keypoint(Dm: np.ndarray, Du: np.ndarray, fov: np.ndarray, c: np.ndarra
     idx = np.argwhere(minima)
     vals = cost[minima]
     order = np.argsort(vals)[:k]
-    return c + (idx[order] - s), vals[order]
+    idx, vals = idx[order], vals[order]
+    if CAND_PAD and len(idx) < k:
+        # Amendment E: keep the local minima (same order), then pad with the lowest-cost positions
+        # that are more than the candidate spacing (Chebyshev, as in the minimum filter) from all chosen
+        half = sp // 2
+        flat = np.argsort(cost, axis=None)
+        chosen = [tuple(v) for v in idx]
+        extra_i, extra_v = [], []
+        for f in flat:
+            v = cost.flat[f]
+            if not np.isfinite(v) or len(chosen) >= k:
+                break
+            q = np.array(np.unravel_index(f, cost.shape))
+            if all(np.abs(q - np.array(cc)).max() > half for cc in chosen):
+                chosen.append(tuple(q)); extra_i.append(q); extra_v.append(v)
+        if extra_i:
+            idx = np.vstack([idx.reshape(-1, 3), np.array(extra_i)])
+            vals = np.concatenate([vals, extra_v])
+    return c + (idx - s), vals
 
 
 @dataclass
