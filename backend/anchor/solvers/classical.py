@@ -53,14 +53,14 @@ def _kabsch(a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return R, cb - R @ ca
 
 
-def solve_ransac(inst: Instance, iters: int = 500, seed: int = 0, **_) -> SolveResult:
+def solve_ransac(inst: Instance, iters: int = 500, seed: int = 0, thr_scale: float = 1.0, **_) -> SolveResult:
     """Standard robust-registration baseline: fit a rigid transform to random 3-match samples,
     keep the hypothesis with the most inliers (one per landmark, within the same tolerance)."""
     t0 = time.perf_counter()
     p = inst.problem
     rng = np.random.default_rng(seed)
     A, B, L = p.cand_mri, p.cand_pos, p.cand_landmark
-    thr = TAU_MM + TAU_REL * 20.0                 # tolerance at a typical 20 mm landmark spacing
+    thr = thr_scale * (TAU_MM + TAU_REL * 20.0)   # tolerance at a typical 20 mm landmark spacing
     best_sel, best_key = np.zeros(inst.m, bool), (-1, -np.inf)
     for _ in range(iters):
         lms = rng.choice(p.n_used, size=3, replace=False)
@@ -88,8 +88,8 @@ def adaptive_iters(k: int, confidence: float = 0.99) -> int:
     return int(np.ceil(np.log(1 - confidence) / np.log(1 - p_good)))
 
 
-def solve_ransac_adaptive(inst: Instance, seed: int = 0, **_) -> SolveResult:
-    res = solve_ransac(inst, iters=max(500, adaptive_iters(inst.problem.k)), seed=seed)
+def solve_ransac_adaptive(inst: Instance, seed: int = 0, thr_scale: float = 1.0, **_) -> SolveResult:
+    res = solve_ransac(inst, iters=max(500, adaptive_iters(inst.problem.k)), seed=seed, thr_scale=thr_scale)
     res.solver = "ransac_adaptive"
     return res
 

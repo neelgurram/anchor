@@ -1,0 +1,26 @@
+{
+ "ransac": {
+  "knob": 1.5,
+  "m_min": 0,
+  "calib_mean_tre": 3.490297,
+  "calib_mean_tre_default": 3.5937
+ },
+ "magsac": {
+  "knob": 1.5,
+  "m_min": 6,
+  "calib_mean_tre": 3.513234,
+  "calib_mean_tre_default": 4.1081
+ },
+ "maxclique": {
+  "knob": 1.5,
+  "m_min": 0,
+  "calib_mean_tre": 3.402601,
+  "calib_mean_tre_default": 3.7656
+ },
+ "soft": {
+  "knob": 1.0,
+  "m_min": 0,
+  "calib_mean_tre": 2.970904,
+  "calib_mean_tre_default": 3.2755
+ }
+}
