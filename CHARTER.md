@@ -231,6 +231,17 @@ This gives 27 instances per patient and 324 in all.
 - **C3:** SA − exact soft (equivalence, ±0.05 mm), so the annealing result carries over to real matches.
 - **Secondary:** no correction (navigation alignment only), naive top-1 match, and the patients-better count.
 
+**Design log (calibration patients only, 2026-12-16).** No odd-numbered patient has been loaded by the matcher.
+- **Keypoints chosen by MRI structure:** the best candidate was right for about 26% of keypoints, against 34% for "assume no motion". At the expert landmarks themselves, the same descriptor was right 70% of the time. So the descriptor works, but corner-style detectors pick points ultrasound does not show.
+  - Requiring structure in both scans did not help.
+  - Detecting in the ultrasound instead did not help.
+- **Block matching on a regular 8 mm grid** (the standard ultrasound–MRI approach), ranked by MIND texture and then by a best-vs-runner-up ratio test: the best candidate was right for 62–65% of keypoints, against 32–37% for no motion. This is the design carried forward.
+- Calibration end to end (255 instances; 15 skipped because the patient had too few keypoints with 5 candidates). Mean TRE: uncorrected 4.74, naive 4.21, RANSAC-adaptive 3.74, soft QUBO 3.36, SA 3.36 mm.
+  - C1: −0.38 mm, patient-clustered CI [−0.77, −0.05], soft better for 7 of 10 patients.
+  - C2: k = 2 +0.16 [0.01, 0.32] (loses); k = 3 −0.62 [−1.42, 0.03] (ties); k = 5 −0.74 [−1.34, −0.27] (beats).
+  - C3: SA identical to exact on all 255 instances.
+- A bug found here was fixed before the freeze. MIND_SIGMA had been read once at import, so sweeps that "changed" it used 1.0. 1.0 is the value kept.
+
 **Stated in advance:**
 - Real descriptor matches may often miss the correct match in the top k. If so, both methods can fail together and C1 may tie.
 - Whatever C1 shows is reported, including a tie or a loss.
