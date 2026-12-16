@@ -282,6 +282,31 @@ Run with `python scripts/run_realmatch.py` on the frozen code (8991e73). Files: 
 - **Calibration vs test:** the test effect (−0.50) is a little larger than calibration (−0.38). At k = 2, calibration lost (+0.16) but test won (−0.29), so the per-k pattern is not stable across the two splits. Only the pooled C1 is claimed as robust.
 
 
+## Amendment D: external test on BITE (pre-registered 2026-12-16, before the BITE archive was unpacked or any BITE file was read)
+
+**Why:** Amendment C was designed and tested on one hospital's data (RESECT, Trondheim). A journal will ask whether the result carries over to another site, scanner and team. ReMIND was checked first. It has no MRI–ultrasound landmark pairs, so TRE cannot be scored on it, and it was dropped.
+
+**Data:** BITE Group 2 (Mercier et al., Med Phys 2012; Montreal Neurological Institute):
+- 14 patients with pre-operative MRI (gadolinium T1) and pre-resection 3D ultrasound, both in MNI Talairach-like space through a rigid transform, so millimetres are preserved;
+- expert homologous landmarks from 2 experts, plus a third expert for the first 6 patients.
+
+Scoring uses the combined file `NN_all.tag`, with every landmark held out.
+
+**Rule: pure external test, no tuning on BITE.**
+- All 14 patients are test patients.
+- The Amendment C stage-2 code and settings (8991e73) are used unchanged, with one forced exception: the MRI sequence is T1, because BITE has no FLAIR. On RESECT calibration, T1 matched worse than FLAIR, so a tie is a real possibility.
+- If a file cannot be read, or a patient has too few keypoints, that patient or instance is skipped and counted. No setting is changed to rescue it.
+
+**Instances:** as in C. N ∈ {6, 8, 12} × k ∈ {2, 3, 5} × seeds 0–2, so 27 per patient and 378 in all.
+
+**Endpoints (patient-clustered 95% CI, as in C):**
+- **D1, primary:** exact soft QUBO − adaptive RANSAC, TRE on all landmarks.
+- **D2:** the same per k.
+- **D3:** SA − exact soft (equivalence, ±0.05 mm).
+- **Secondary:** no correction, naive, and the patients-better count.
+
+**Stated in advance:** with 14 patients the CI will be wide. A same-direction effect whose CI includes 0 is reported as "ties, same direction", not as a win.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).
