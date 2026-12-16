@@ -254,6 +254,34 @@ This gives 27 instances per patient and 324 in all.
 - Real descriptor matches may often miss the correct match in the top k. If so, both methods can fail together and C1 may tie.
 - Whatever C1 shows is reported, including a tie or a loss.
 
+### Result of Amendment C (2026-12-16, test patients, real matches)
+
+Run with `python scripts/run_realmatch.py` on the frozen code (8991e73). Files: `results/realmatch/test_summary.json`, `test_runs.csv`. 288 instances on 12 patients; 36 skipped (too few keypoints with k candidates). Runtime 44 s.
+
+| Method | Mean TRE (mm) |
+|---|---|
+| No correction | 5.74 |
+| Naive top-1 | 4.21 |
+| Adaptive RANSAC | 3.25 |
+| **Soft QUBO (exact)** | **2.75** |
+| SA on the soft QUBO | 2.75 |
+
+| Endpoint | Difference (mm) | Patient-clustered 95% CI | Verdict |
+|---|---|---|---|
+| **C1 soft − RANSAC-adaptive** | **−0.50** | **[−0.83, −0.23]** | **beats**; 9 of 12 patients; 64 better / 41 worse / 183 same |
+| C2, k = 2 | −0.29 | [−0.64, −0.02] | beats |
+| C2, k = 3 | −0.36 | [−0.60, −0.15] | beats |
+| C2, k = 5 | −1.02 | [−2.33, −0.17] | beats |
+| C3 SA − exact soft | 0.00 | [0, 0] | equivalent (identical on all 288) |
+| Soft − no correction | −2.99 | [−4.83, −1.19] | beats |
+| RANSAC − no correction | −2.49 | [−4.35, −0.69] | beats |
+
+- **Robustness:** leaving out any one patient, C1 stays below zero. The worst case, without Case25, is −0.40 [−0.68, −0.16].
+- **Proxy match quality (diagnostics only):** the soft QUBO keeps slightly more matches (6.7 vs 6.5 per instance) with slightly higher proxy precision (0.75 vs 0.73).
+- **Where correction hurts:** in Case1 and Case7 the brain barely moved (1.8 mm). There both methods are worse than no correction: Case1 soft 4.25 vs RANSAC 5.01; Case7 2.07 vs 2.07. A real system would need a "don't update" rule; the confidence alarm in `confidence.py` is the candidate.
+- **Calibration vs test:** the test effect (−0.50) is a little larger than calibration (−0.38). At k = 2, calibration lost (+0.16) but test won (−0.29), so the per-k pattern is not stable across the two splits. Only the pooled C1 is claimed as robust.
+
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).

@@ -46,7 +46,9 @@ Not realistic with this work: Nature, Science, PRX Quantum, npj Quantum Informat
    - Add triplet or rigid-fit terms: HUBO, quadratized to QUBO.
    - If the formulation beats RANSAC on the same 264 instances, the paper has a new method result, not just a mapping.
    - This is the largest scientific upgrade, and it is pure code.
-2. **Real ultrasound matches instead of simulated decoys.**
+2. **DONE 2026-12-16: real ultrasound matches (Amendment C).** Soft QUBO beats adaptive RANSAC on held-out patients with real block-matching candidates: −0.50 mm [−0.83, −0.23].
+
+   Original plan: **Real ultrasound matches instead of simulated decoys.**
    - RESECT ships the intra-op ultrasound volumes.
    - Detect and describe 3D keypoints in the MRI and US volumes, and build the candidate list from real descriptor matches.
    - This removes reviewer objection 3 and opens clinical venues.

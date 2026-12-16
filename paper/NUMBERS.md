@@ -41,6 +41,29 @@ More:
 - Why the clique lost to RANSAC originally: recall, not precision (clique keeps 95.2% of true matches vs RANSAC 99.4%; precision 0.988 vs 0.995).
 - Figures: `paper/figures/fig_soft_vs_ransac.pdf`, `fig_charge.pdf`.
 
+## Amendment C: REAL ultrasound–MRI matches (test patients) — the journal headline
+Source: `results/realmatch/test_summary.json`, CHARTER.md Amendment C. The settings were frozen in 8991e73 before the test run.
+- **Candidates:** MIND-descriptor block matching between pre-resection ultrasound and FLAIR MRI on an 8 mm grid; no simulated decoys.
+- **Scoring:** TRE on all expert landmarks; the matcher never sees them.
+- **Size:** 288 instances, 12 held-out patients; N ∈ {6, 8, 12} keypoints, k ∈ {2, 3, 5} candidates.
+
+| Method | Mean TRE (mm) |
+|---|---|
+| No correction | 5.74 |
+| Naive top-1 | 4.21 |
+| Adaptive RANSAC | 3.25 |
+| **Soft QUBO** | **2.75** |
+| SA on soft QUBO | 2.75 (identical on all 288) |
+
+- **C1 soft − RANSAC: −0.50 mm, patient-clustered 95% CI [−0.83, −0.23], 9 of 12 patients.**
+  - It holds when any single patient is left out (worst −0.40 [−0.68, −0.16]).
+- **By k:** −0.29 (k = 2), −0.36 (k = 3), −1.02 (k = 5). All beat RANSAC on test.
+  - On calibration, k = 2 lost (+0.16), so claim the pooled result, not the per-k pattern.
+- **Calibration (even patients, used for design):** −0.38 [−0.77, −0.05]. The test effect is not smaller than the calibration effect, so there is no sign of overfitting the design.
+- **The honest limit:** for the two test patients whose brain barely moved (1.8 mm), any correction made things worse. Say so, and point to the confidence alarm as the fix to study.
+
+**How to say it:** "On real ultrasound–MRI matches from held-out patients, the soft-consistency QUBO reduced target registration error by 0.50 mm relative to adaptive RANSAC (95% CI 0.23–0.83 mm, clustered by patient), and simulated annealing on the same QUBO reached the exact optimum on every instance."
+
 ## Amendment B: quantum and sampling solvers on the soft QUBO (test patients)
 Source: `results/soft_quantum/test_summary.json`, CHARTER.md Amendment B.
 - Scope: 720 instances. QAOA and digitized anneal ran on the 360 instances with ≤ 18 qubits (ideal statevector simulator).
