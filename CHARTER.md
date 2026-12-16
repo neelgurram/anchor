@@ -242,6 +242,14 @@ This gives 27 instances per patient and 324 in all.
   - C3: SA identical to exact on all 255 instances.
 - A bug found here was fixed before the freeze. MIND_SIGMA had been read once at import, so sweeps that "changed" it used 1.0. 1.0 is the value kept.
 
+**Stage 2: settings frozen (2026-12-16, before any odd-numbered patient is run).** The test run uses the code in the commit that adds this paragraph, unchanged:
+- `backend/anchor/realmatch.py`, `scripts/run_realmatch.py`, and Amendment A's soft QUBO (`soft.py`), RANSAC and solvers as they were.
+- Matcher settings: grid 1.0 mm; MRI sequence FLAIR; MIND sigma 1.0; field-of-view erosion 6 mm; block-matching grid 8 mm, ranked by texture (top 60), then by ratio test (top 20); search ±12 mm; patch ±8 mm; candidates ≥ 3 mm apart.
+- Amendment A's tolerances are unchanged (2.5 mm + 3% and 3.0 mm + 6.5%).
+- Instances: N ∈ {6, 8, 12} × k ∈ {2, 3, 5} × seeds 0–2. An instance is skipped only if the patient has too few keypoints with k candidates; skips are counted.
+- Verdicts use the patient-clustered 95% CI.
+- Command: `python scripts/run_realmatch.py`, which runs the odd-numbered patients only.
+
 **Stated in advance:**
 - Real descriptor matches may often miss the correct match in the top k. If so, both methods can fail together and C1 may tie.
 - Whatever C1 shows is reported, including a tie or a loss.
