@@ -396,6 +396,18 @@ The verdict is "beats" if the whole CI is below 0, "loses" if above 0, otherwise
 - every method vs no correction;
 - abstention rates and wall time.
 
+**Stage 2 freeze (2026-12-16, after calibration, before any test-patient run).** Code at fa85964; `results/amendment_e/frozen.json`. Calibration covered 270 instances, none skipped; mean TRE uncorrected 4.82 mm.
+
+| Method | Chosen knob | m_min | Calib. TRE tuned | Calib. TRE default |
+|---|---|---|---|---|
+| Adaptive RANSAC | threshold × 1.5 | 0 (off) | 3.49 | 3.59 |
+| MAGSAC++ | threshold × 1.5 | 6 | 3.51 | 4.11 |
+| Max-weight clique | tolerance × 1.5 | 0 (off) | 3.40 | 3.77 |
+| Soft QUBO | α = 1.0 | 0 (off) | 2.97 | 3.28 |
+
+- Soft's α = 1.0 lies at the edge of the pre-registered grid; the grid is not extended.
+- The test is run once, with `--test`, which refuses to overwrite an existing test file.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).
