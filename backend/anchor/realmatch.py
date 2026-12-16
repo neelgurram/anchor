@@ -72,8 +72,15 @@ def _resample(vol: np.ndarray, aff: np.ndarray, world: np.ndarray, spacing: np.n
 
 
 def load_volumes(case_id: str, seq: str = MRI_SEQ, directory: pathlib.Path = VOL_DIR) -> Volumes:
-    us, ua, uh = nifti.load(directory / case_id / "US" / f"{case_id}-US-before.nii.gz")
-    mr, ma, mh = nifti.load(directory / case_id / "MRI" / f"{case_id}-{seq}.nii.gz")
+    us = nifti.load(directory / case_id / "US" / f"{case_id}-US-before.nii.gz")
+    mr = nifti.load(directory / case_id / "MRI" / f"{case_id}-{seq}.nii.gz")
+    return volumes_from(case_id, us, mr)
+
+
+def volumes_from(case_id: str, us_loaded: tuple, mr_loaded: tuple) -> Volumes:
+    """Build the common grid from (volume, affine, header) tuples of any reader (NIfTI, MINC)."""
+    us, ua, uh = us_loaded
+    mr, ma, mh = mr_loaded
     # bounding box of the ultrasound volume in world space
     corners = np.array([[i, j, k] for i in (0, us.shape[0] - 1) for j in (0, us.shape[1] - 1)
                         for k in (0, us.shape[2] - 1)], float)
@@ -198,8 +205,8 @@ class PatientMatches:
     cand_cost: list             # per keypoint: (k_max,) descriptor SSD
 
 
-def match_patient(case_id: str, k_max: int = 5, seq: str = MRI_SEQ) -> PatientMatches:
-    vol = load_volumes(case_id, seq)
+def match_patient(case_id: str, k_max: int = 5, seq: str = MRI_SEQ, vol: Volumes | None = None) -> PatientMatches:
+    vol = vol if vol is not None else load_volumes(case_id, seq)
     Dm, Du = mind(vol.mri), mind(vol.us)
     kp, resp = keypoints(vol)
     cw, cc, rank = [], [], []

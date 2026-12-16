@@ -15,3 +15,6 @@ paper/anonymous_code.zip
 
 # RESECT image volumes (1 GB, CC BY 4.0) - re-fetch with scripts/fetch_resect_volumes.sh
 data/resect_volumes/
+# BITE Group 2 (MNI, Mercier et al. 2012) - re-fetch from http://www.bic.mni.mcgill.ca/uploads/Services/group2.tar.gz
+data/bite_dl/
+data/bite/
