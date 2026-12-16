@@ -12,3 +12,6 @@ results/screens/
 demo/_raw/
 results/hardware_rehearsal/
 paper/anonymous_code.zip
+
+# RESECT image volumes (1 GB, CC BY 4.0) - re-fetch with scripts/fetch_resect_volumes.sh
+data/resect_volumes/

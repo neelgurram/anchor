@@ -195,6 +195,46 @@ Run with `python scripts/run_soft_quantum.py`. Files: `results/soft_quantum/test
 
 Run with `python scripts/run_soft_quantum.py` (and `--calib`) and `python scripts/run_soft_noise.py`.
 
+## Amendment C: real ultrasound–MRI matches (stage 1 pre-registered 2026-12-16, before any real-match run)
+
+**Why:** every result so far uses simulated candidate matches (the true match plus decoys). Amendment C asks whether the soft QUBO still beats adaptive RANSAC when the candidates come from real image features.
+
+**Data:**
+- RESECT NIfTI volumes, pre-resection ultrasound plus T1 and FLAIR MRI, from the official archive (DOI 10.11582/2017.00004, CC BY 4.0).
+- Every file was checked against the archive's MD5 checksum.
+- The volumes are not in git; `scripts/fetch_resect_volumes.sh` re-fetches them.
+
+**How candidates are built:**
+1. Keypoints are detected automatically in the MRI, inside the ultrasound field of view.
+2. Each MRI keypoint is matched by image descriptor to its top-k ultrasound keypoints. The search is limited to a window around the same world position, because RESECT's MRI and ultrasound already share the navigation frame.
+3. **The expert landmarks are never used to build or select candidates.** All of them are held out and used only to score TRE.
+
+**Two-stage pre-registration:**
+- **Stage 1 (this text)** fixes:
+  - the split: calibration = even case numbers, test = odd, as in A and B;
+  - the endpoints and the statistics.
+- **Design happens on calibration patients only:** the detector, the descriptor, the search window, and any change to Amendment A's tolerances.
+- **Stage 2** is a separate commit that freezes every matcher setting **before any odd-numbered patient is run**. A change to Amendment A's tolerances is allowed only if calibration shows the simulated values do not fit real keypoint error. Any such change is stated in that commit.
+
+**Instances:** per test patient:
+- N ∈ {6, 8, 12} MRI keypoints, using the most distinctive ones in the field of view;
+- k ∈ {2, 3, 5} candidates per keypoint;
+- 3 random keypoint subsets (seeds 0–2) per (N, k) cell.
+
+This gives 27 instances per patient and 324 in all.
+
+**Endpoints (test patients):**
+- **C1, primary:** exact soft QUBO (MILP) − adaptive RANSAC, TRE on all expert landmarks.
+  - Paired. 95% CI from a bootstrap clustered by patient, because there are only 12 patients.
+  - Verdict: "beats" if the upper CI bound < 0; "ties" if the CI contains 0; "loses" if the lower bound > 0.
+- **C2:** the same comparison per k.
+- **C3:** SA − exact soft (equivalence, ±0.05 mm), so the annealing result carries over to real matches.
+- **Secondary:** no correction (navigation alignment only), naive top-1 match, and the patients-better count.
+
+**Stated in advance:**
+- Real descriptor matches may often miss the correct match in the top k. If so, both methods can fail together and C1 may tie.
+- Whatever C1 shows is reported, including a tie or a loss.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).
