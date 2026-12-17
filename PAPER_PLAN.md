@@ -59,6 +59,8 @@ Not realistic with this work: Nature, Science, PRX Quantum, npj Quantum Informat
    - More instances.
    - Raw and DD+twirling interleaved in one session, to remove the drift confound.
    - Report error bars.
+5b. **DONE 2026-12-16: stronger baselines (Amendment E).** Soft beats RANSAC, MAGSAC++ and max clique by 1.1–1.7 mm on 26 test patients; the scaling prediction failed.
+
 5. **DONE 2026-12-16: second dataset (BITE, Amendment D).** Soft beats RANSAC (−0.40 mm [−0.74, −0.12]); the matcher does not transfer, so no method beats "no correction" there. ReMIND has no MRI–US landmarks.
 
    Original: **A second dataset** (BITE or ReMIND) to show the method generalizes beyond RESECT.

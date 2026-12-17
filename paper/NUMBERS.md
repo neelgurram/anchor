@@ -64,6 +64,23 @@ Source: `results/realmatch/test_summary.json`, CHARTER.md Amendment C. The setti
 
 **How to say it:** "On real ultrasound–MRI matches from held-out patients, the soft-consistency QUBO reduced target registration error by 0.50 mm relative to adaptive RANSAC (95% CI 0.23–0.83 mm, clustered by patient), and simulated annealing on the same QUBO reached the exact optimum on every instance."
 
+## Amendment E: stronger baselines, harder problems (26 test patients: RESECT odd + BITE) — the new headline
+Source: `results/amendment_e/test_summary.json`, CHARTER.md Amendment E. Settings: N 12–20 keypoints, k 5–10 candidates. Every method had one knob plus an abstain rule tuned on RESECT even cases only.
+
+| Mean TRE (mm) | No correction | RANSAC | MAGSAC++ | Max clique (TEASER++-style) | **Soft QUBO** |
+|---|---|---|---|---|---|
+| All 26 | 4.94 | 4.76 | 4.64 | 5.27 | **3.56** |
+| RESECT | 5.84 | 3.21 | 3.43 | 3.30 | **2.41** |
+| BITE | 4.18 | 6.08 | 5.69 | 6.95 | **4.55** |
+
+- **Soft − RANSAC: −1.19 mm [−1.98, −0.58] (98.75% CI); better on 26 of 26 patients.**
+- **Soft − MAGSAC++: −1.08 mm [−1.70, −0.57]; 24 of 26 patients.**
+- **Soft − max clique: −1.71 mm [−3.14, −0.66]; 24 of 26 patients.**
+- **Scaling (does the gap grow from k = 5 to k = 10?): no.** +0.27 [−0.35, 1.04]. The gap stays about 1.1–1.3 mm at every k.
+- **Caveat:** on BITE, no method beats leaving the map uncorrected. Soft is the closest (+0.38, not significant); the baselines are 1.5–2.8 mm worse.
+
+**How to say it:** "Against three robust-estimation baselines (adaptive RANSAC, MAGSAC++, and TEASER++-style maximum-clique inlier selection), each tuned on separate calibration patients, the soft-consistency formulation reduced target registration error by 1.1–1.7 mm (98.75% CIs exclude zero) across 26 held-out patients from two centres, and outperformed RANSAC in every patient."
+
 ## Amendment D: external test on BITE (second hospital, 14 patients, no tuning)
 Source: `results/bite/test_summary.json`, CHARTER.md Amendment D. The pipeline was frozen on RESECT. BITE MRI is T1, because BITE has no FLAIR.
 

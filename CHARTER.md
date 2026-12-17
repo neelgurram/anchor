@@ -408,6 +408,49 @@ The verdict is "beats" if the whole CI is below 0, "loses" if above 0, otherwise
 - Soft's α = 1.0 lies at the edge of the pre-registered grid; the grid is not extended.
 - The test is run once, with `--test`, which refuses to overwrite an existing test file.
 
+### Result of Amendment E (2026-12-16, 26 test patients, run once)
+
+Run with `python scripts/run_amendment_e.py --test`, then `--analyse`, on the frozen code (37f3129). Files: `results/amendment_e/test_runs.csv`, `test_summary.json`, `test_log.txt`. 702 instances, none skipped, no errors; 1594 s.
+
+**Mean TRE (mm), tuned settings:**
+
+| | No correction | RANSAC | MAGSAC++ | Max clique | **Soft QUBO** |
+|---|---|---|---|---|---|
+| All 26 patients | 4.94 | 4.76 | 4.64 | 5.27 | **3.56** |
+| RESECT (12) | 5.84 | 3.21 | 3.43 | 3.30 | **2.41** |
+| BITE (14) | 4.18 | 6.08 | 5.69 | 6.95 | **4.55** |
+
+**Pre-registered endpoints (98.75% patient-clustered CI):**
+
+| Endpoint | Difference (mm) | CI | Verdict |
+|---|---|---|---|
+| **E1 soft − RANSAC** | **−1.19** | **[−1.98, −0.58]** | **beats**; 26 of 26 patients; 446 better / 150 worse / 106 same |
+| **E2 soft − MAGSAC++** | **−1.08** | **[−1.70, −0.57]** | **beats**; 24 of 26 patients |
+| **E3 soft − max clique** | **−1.71** | **[−3.14, −0.66]** | **beats**; 24 of 26 patients |
+| E4 gap at k = 10 − gap at k = 5 | +0.27 | [−0.35, 1.04] | **no clear change**; the prediction that the gap grows was **not** supported |
+
+**Secondary (95% CIs):**
+- **Each dataset on its own:** soft beats all three baselines on both datasets.
+  - RESECT: −0.80 vs RANSAC, −1.02 vs MAGSAC++, −0.89 vs max clique.
+  - BITE: −1.53 vs RANSAC, −1.14 vs MAGSAC++, −2.40 vs max clique.
+- **Per k:** soft − RANSAC is −1.33 at k = 5, −1.19 at k = 8, −1.06 at k = 10. All beat, so the gap is large and roughly constant, not growing.
+- **Per N:** −1.13 at N = 12, −1.44 at N = 16, −1.01 at N = 20. All beat.
+- **Untuned versions:** soft still beats every untuned baseline: −1.34 vs RANSAC, −2.17 vs MAGSAC++, −1.65 vs max clique.
+- **Against no correction (pooled):**
+  - soft −1.38 [−2.84, 0.05], ties, same direction;
+  - RANSAC −0.19, MAGSAC++ −0.30, max clique +0.33, all ties.
+- **Against no correction per dataset (exploratory, not pre-registered):**
+  - RESECT: soft −3.43 [−5.30, −1.67], beats.
+  - BITE: soft +0.38 [−1.19, 2.18], ties. On BITE the soft QUBO is the only method that comes close to no correction; every baseline is 1.5–2.8 mm worse than no correction.
+- **Abstain rule:** chosen only for MAGSAC++, which abstained on 7.8% of instances.
+- **Mean wall time:** RANSAC 0.81 s, MAGSAC++ 0.85 s, max clique 1.71 s, soft 3.37 s.
+
+**What this shows:**
+- **The soft QUBO beats the strongest robust-matching methods,** not only plain RANSAC. That holds against MAGSAC++ and against TEASER++-style maximum clique (the hard version of our own formulation), on two hospitals' data, with every method tuned the same way on separate patients.
+- **The margin is about 1 mm everywhere, but it does not grow with ambiguity.** The scaling prediction (E4) failed and is reported as failed.
+- **The win comes from tuning and size together.** The extra problem size and the soft method's tuned score weight both contributed. Untuned against untuned, the gap is still −1.3 to −2.2 mm.
+- **BITE still needs a site-specific matcher;** no method beats leaving the map uncorrected there.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).

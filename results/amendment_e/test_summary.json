@@ -1,0 +1,352 @@
+{
+ "mean_tre_tuned": {
+  "ransac": 4.7562,
+  "magsac": 4.6438,
+  "maxclique": 5.2687,
+  "soft": 3.5633
+ },
+ "mean_tre_default": {
+  "ransac": 4.9735,
+  "magsac": 5.8109,
+  "maxclique": 5.291,
+  "soft": 3.6375
+ },
+ "mean_tre_uncorrected": 4.9434,
+ "E1_soft_vs_ransac": {
+  "mean_diff_mm": -1.1929,
+  "ci98.75_patient_clustered": [
+   -1.9816,
+   -0.5834
+  ],
+  "verdict": "beats",
+  "n": 702,
+  "patients": 26,
+  "better": 446,
+  "worse": 150,
+  "same": 106
+ },
+ "E2_soft_vs_magsac": {
+  "mean_diff_mm": -1.0806,
+  "ci98.75_patient_clustered": [
+   -1.697,
+   -0.569
+  ],
+  "verdict": "beats",
+  "n": 702,
+  "patients": 26,
+  "better": 345,
+  "worse": 186,
+  "same": 171
+ },
+ "E3_soft_vs_maxclique": {
+  "mean_diff_mm": -1.7054,
+  "ci98.75_patient_clustered": [
+   -3.1371,
+   -0.6558
+  ],
+  "verdict": "beats",
+  "n": 702,
+  "patients": 26,
+  "better": 425,
+  "worse": 162,
+  "same": 115
+ },
+ "E4_scaling_soft_minus_ransac_k10_vs_k5": {
+  "contrast_mm": 0.2675,
+  "ci98.75_patient_clustered": [
+   -0.3455,
+   1.0351
+  ],
+  "verdict": "no clear change",
+  "patients": 26
+ },
+ "secondary": {
+  "RESECT_soft_vs_ransac": {
+   "mean_diff_mm": -0.7974,
+   "ci95_patient_clustered": [
+    -1.2493,
+    -0.4122
+   ],
+   "verdict": "beats",
+   "n": 324,
+   "patients": 12,
+   "better": 216,
+   "worse": 73,
+   "same": 35
+  },
+  "RESECT_soft_vs_magsac": {
+   "mean_diff_mm": -1.0157,
+   "ci95_patient_clustered": [
+    -1.5688,
+    -0.5035
+   ],
+   "verdict": "beats",
+   "n": 324,
+   "patients": 12,
+   "better": 166,
+   "worse": 95,
+   "same": 63
+  },
+  "RESECT_soft_vs_maxclique": {
+   "mean_diff_mm": -0.8919,
+   "ci95_patient_clustered": [
+    -1.4845,
+    -0.3823
+   ],
+   "verdict": "beats",
+   "n": 324,
+   "patients": 12,
+   "better": 181,
+   "worse": 95,
+   "same": 48
+  },
+  "BITE_soft_vs_ransac": {
+   "mean_diff_mm": -1.5319,
+   "ci95_patient_clustered": [
+    -2.5155,
+    -0.6922
+   ],
+   "verdict": "beats",
+   "n": 378,
+   "patients": 14,
+   "better": 230,
+   "worse": 77,
+   "same": 71
+  },
+  "BITE_soft_vs_magsac": {
+   "mean_diff_mm": -1.1361,
+   "ci95_patient_clustered": [
+    -1.9087,
+    -0.536
+   ],
+   "verdict": "beats",
+   "n": 378,
+   "patients": 14,
+   "better": 179,
+   "worse": 91,
+   "same": 108
+  },
+  "BITE_soft_vs_maxclique": {
+   "mean_diff_mm": -2.4026,
+   "ci95_patient_clustered": [
+    -4.2462,
+    -0.8848
+   ],
+   "verdict": "beats",
+   "n": 378,
+   "patients": 14,
+   "better": 244,
+   "worse": 67,
+   "same": 67
+  },
+  "k5_soft_vs_ransac": {
+   "mean_diff_mm": -1.3277,
+   "ci95_patient_clustered": [
+    -2.0557,
+    -0.6992
+   ],
+   "verdict": "beats",
+   "n": 234,
+   "patients": 26,
+   "better": 146,
+   "worse": 37,
+   "same": 51
+  },
+  "k8_soft_vs_ransac": {
+   "mean_diff_mm": -1.1908,
+   "ci95_patient_clustered": [
+    -1.9387,
+    -0.5968
+   ],
+   "verdict": "beats",
+   "n": 234,
+   "patients": 26,
+   "better": 147,
+   "worse": 53,
+   "same": 34
+  },
+  "k10_soft_vs_ransac": {
+   "mean_diff_mm": -1.0603,
+   "ci95_patient_clustered": [
+    -1.6,
+    -0.6216
+   ],
+   "verdict": "beats",
+   "n": 234,
+   "patients": 26,
+   "better": 153,
+   "worse": 60,
+   "same": 21
+  },
+  "N12_soft_vs_ransac": {
+   "mean_diff_mm": -1.1297,
+   "ci95_patient_clustered": [
+    -1.7939,
+    -0.5874
+   ],
+   "verdict": "beats",
+   "n": 234,
+   "patients": 26,
+   "better": 127,
+   "worse": 51,
+   "same": 56
+  },
+  "N16_soft_vs_ransac": {
+   "mean_diff_mm": -1.4417,
+   "ci95_patient_clustered": [
+    -2.4721,
+    -0.7141
+   ],
+   "verdict": "beats",
+   "n": 234,
+   "patients": 26,
+   "better": 157,
+   "worse": 47,
+   "same": 30
+  },
+  "N20_soft_vs_ransac": {
+   "mean_diff_mm": -1.0074,
+   "ci95_patient_clustered": [
+    -1.5718,
+    -0.5386
+   ],
+   "verdict": "beats",
+   "n": 234,
+   "patients": 26,
+   "better": 162,
+   "worse": 52,
+   "same": 20
+  },
+  "default_soft_vs_default_ransac": {
+   "mean_diff_mm": -1.336,
+   "ci95_patient_clustered": [
+    -2.1562,
+    -0.6491
+   ],
+   "verdict": "beats",
+   "n": 702,
+   "patients": 26,
+   "better": 435,
+   "worse": 201,
+   "same": 66
+  },
+  "default_soft_vs_default_magsac": {
+   "mean_diff_mm": -2.1734,
+   "ci95_patient_clustered": [
+    -2.9222,
+    -1.4894
+   ],
+   "verdict": "beats",
+   "n": 702,
+   "patients": 26,
+   "better": 450,
+   "worse": 199,
+   "same": 53
+  },
+  "default_soft_vs_default_maxclique": {
+   "mean_diff_mm": -1.6535,
+   "ci95_patient_clustered": [
+    -2.7591,
+    -0.7501
+   ],
+   "verdict": "beats",
+   "n": 702,
+   "patients": 26,
+   "better": 404,
+   "worse": 227,
+   "same": 71
+  },
+  "ransac_vs_uncorrected": {
+   "mean_diff_mm": -0.1872,
+   "ci95_patient_clustered": [
+    -1.8911,
+    1.6321
+   ],
+   "verdict": "ties",
+   "n": 702,
+   "patients": 26,
+   "better": 410,
+   "worse": 292,
+   "same": 0
+  },
+  "ransac_abstain_rate": 0.0,
+  "ransac_mean_wall_s": 0.812,
+  "magsac_vs_uncorrected": {
+   "mean_diff_mm": -0.2996,
+   "ci95_patient_clustered": [
+    -1.7616,
+    1.1753
+   ],
+   "verdict": "ties",
+   "n": 702,
+   "patients": 26,
+   "better": 395,
+   "worse": 252,
+   "same": 55
+  },
+  "magsac_abstain_rate": 0.0783,
+  "magsac_mean_wall_s": 0.85,
+  "maxclique_vs_uncorrected": {
+   "mean_diff_mm": 0.3253,
+   "ci95_patient_clustered": [
+    -1.6737,
+    2.5785
+   ],
+   "verdict": "ties",
+   "n": 702,
+   "patients": 26,
+   "better": 419,
+   "worse": 283,
+   "same": 0
+  },
+  "maxclique_abstain_rate": 0.0,
+  "maxclique_mean_wall_s": 1.711,
+  "soft_vs_uncorrected": {
+   "mean_diff_mm": -1.3801,
+   "ci95_patient_clustered": [
+    -2.8429,
+    0.0457
+   ],
+   "verdict": "ties",
+   "n": 702,
+   "patients": 26,
+   "better": 464,
+   "worse": 238,
+   "same": 0
+  },
+  "soft_abstain_rate": 0.0,
+  "soft_mean_wall_s": 3.373,
+  "patients_soft_better_than": {
+   "ransac": "26",
+   "magsac": "24",
+   "maxclique": "24"
+  },
+  "n_patients": 26
+ },
+ "frozen": {
+  "ransac": {
+   "knob": 1.5,
+   "m_min": 0,
+   "calib_mean_tre": 3.490297,
+   "calib_mean_tre_default": 3.5937
+  },
+  "magsac": {
+   "knob": 1.5,
+   "m_min": 6,
+   "calib_mean_tre": 3.513234,
+   "calib_mean_tre_default": 4.1081
+  },
+  "maxclique": {
+   "knob": 1.5,
+   "m_min": 0,
+   "calib_mean_tre": 3.402601,
+   "calib_mean_tre_default": 3.7656
+  },
+  "soft": {
+   "knob": 1.0,
+   "m_min": 0,
+   "calib_mean_tre": 2.970904,
+   "calib_mean_tre_default": 3.2755
+  }
+ }
+}
