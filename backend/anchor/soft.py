@@ -78,3 +78,49 @@ def solve_qubo_exact(Q: np.ndarray) -> np.ndarray:
     if not res.success:
         raise RuntimeError(f"MILP failed: {res.message}")
     return res.x[:m] > 0.5
+
+
+def solve_qubo_exact_sparse(Q: np.ndarray, time_limit: float | None = None, groups: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
+    """Same optimum as solve_qubo_exact, formulated for scale (Amendment F):
+    * sparse constraint matrix;
+    * a pair whose coupling is >= the maximum (the hard penalty P = 2 max w) can never be fully
+      selected in an optimum: dropping either member lowers the energy by at least P - w > 0. Such
+      pairs become x_i + x_j <= 1 with no product variable;
+    * every other positive coupling gets y_ij >= x_i + x_j - 1 as before;
+    * optional `groups` (candidate -> keypoint) adds sum_{group} x <= 1, a standard clique tightening.
+    Returns (selection, info) where info has status, proven optimality, objective, bound and time."""
+    import time as _t
+    from scipy.optimize import Bounds, LinearConstraint, milp
+    from scipy.sparse import coo_matrix, vstack
+    t0 = _t.perf_counter()
+    m = len(Q)
+    w = -np.diag(Q)
+    P = 2.0 * float(w.max())
+    iu = np.triu_indices(m, 1)
+    C = Q[iu]
+    hard = C >= P - 1e-9
+    soft_ = (C > 0) & ~hard
+    Ih, Jh = iu[0][hard], iu[1][hard]
+    Is, Js, Cs = iu[0][soft_], iu[1][soft_], C[soft_]
+    n_y = len(Cs)
+    nh = len(Ih)
+    A1 = coo_matrix((np.ones(2 * nh), (np.repeat(np.arange(nh), 2), np.c_[Ih, Jh].ravel())), shape=(nh, m + n_y))
+    r = np.arange(n_y)
+    A2 = coo_matrix((np.r_[np.ones(2 * n_y), -np.ones(n_y)],
+                     (np.r_[r, r, r], np.r_[Is, Js, m + r])), shape=(n_y, m + n_y))
+    blocks = [A1, A2]
+    if groups is not None:                       # valid tightening: at most one candidate per keypoint
+        g = np.asarray(groups)
+        blocks.append(coo_matrix((np.ones(m), (g, np.arange(m))), shape=(int(g.max()) + 1, m + n_y)))
+    A = vstack(blocks).tocsr()
+    opts = {"time_limit": float(time_limit)} if time_limit else {}
+    res = milp(np.r_[np.diag(Q), Cs], constraints=LinearConstraint(A, -np.inf, 1),
+               integrality=np.r_[np.ones(m), np.zeros(n_y)], bounds=Bounds(0, 1), options=opts)
+    x = (res.x[:m] > 0.5) if res.x is not None else np.zeros(m, bool)
+    info = {"status": int(res.status), "optimal": res.status == 0, "message": str(res.message),
+            "objective": float(res.fun) if res.fun is not None else None,
+            "bound": float(getattr(res, "mip_dual_bound", np.nan) or np.nan),
+            "gap": float(getattr(res, "mip_gap", np.nan) or np.nan),
+            "n_vars": m + n_y, "n_hard_pairs": int(nh), "n_soft_pairs": int(n_y),
+            "time_s": _t.perf_counter() - t0}
+    return x, info

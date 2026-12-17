@@ -451,6 +451,44 @@ Run with `python scripts/run_amendment_e.py --test`, then `--analyse`, on the fr
 - **The win comes from tuning and size together.** The extra problem size and the soft method's tuned score weight both contributed. Untuned against untuned, the gap is still −1.3 to −2.2 mm.
 - **BITE still needs a site-specific matcher;** no method beats leaving the map uncorrected there.
 
+## Amendment F, part 1: where does classical solving stop being easy? (pre-registered 2026-12-17, before the sweep)
+
+**Why:** a quantum reviewer will ask why anyone would use a quantum solver when the exact MILP solved every Amendment E instance (up to 200 variables) in seconds. This part finds the problem size at which the best available free classical solvers stop meeting a surgical time budget. Above that size, comparing heuristic and quantum solvers is a meaningful question. If no such size appears, the paper says that, and the quantum section is framed as forward-looking.
+
+**No accuracy claim and no test patient.** Only four calibration patients are used: Case2, Case4, Case6 and Case8, the four lowest-numbered even cases.
+
+**Classical solvers, made as strong as is free and available:**
+- **Exact MILP (HiGHS)** with `soft.solve_qubo_exact_sparse`:
+  - a sparse matrix;
+  - hard-penalty pairs written as x_i + x_j ≤ 1. This is exact: a pair carrying the penalty P = 2·max w is never fully selected in an optimum;
+  - one "at most one per keypoint" constraint per keypoint.
+
+  It gave the same energies as the Amendment E solver on 12 calibration instances. The original dense solver would need tens of GB above about 400 variables, so it is not used. Commercial solvers (Gurobi, CPLEX) are not used, because they need a licence. The paper says so.
+- **Simulated annealing** (dwave-samplers): 100 reads, default schedule.
+- **Tabu search** (dwave-samplers): 10 reads × 1 s.
+
+**Design log (calibration, Case4, seed 0, α = 1.0):**
+- Sparse MILP time: 0.04 s at 60 variables, 1–2 s at 128, 5–20 s at 200, 49–54 s at 300.
+- The keypoint constraint changes the time by 5–10%.
+
+**Sweep:**
+- N ∈ {20, 30, 40, 60} keypoints × k ∈ {5, 10, 15, 20} candidates, from 100 to 1200 variables.
+- Seed 0, α = 1.0 (the Amendment E frozen value).
+- Keypoint pool of 60, padded candidates as in E.
+- MILP time limit 300 s.
+
+**Reported per size:**
+- median and maximum MILP time;
+- fraction proven optimal within 300 s;
+- fraction proven optimal within the **60 s budget**;
+- SA and tabu time;
+- how often each method reaches the best energy found by any of them;
+- mean TRE of each method's answer.
+
+**Decision rules, stated now:**
+- Exact classical solving is called **insufficient at a size** if the median MILP time is over 60 s, or if at least 25% of instances are not proven optimal within 300 s.
+- The **quantum-relevant regime** is the set of sizes where exact solving is insufficient. Within it, if SA and tabu both reach the best known energy on every instance, the heuristics are already adequate and any quantum solver competes only as another heuristic. The paper says so plainly.
+
 ## Result against the charter (2026-11-05 benchmark)
 - **Criteria 1 and 2 are met.** On 264 paired instances, held-out TRE goes from 5.36 mm uncorrected and 5.57 mm naive to 2.19 mm exact max clique.
 - **Criterion 3 is met on the simulator.** QAOA and digitized anneal reach the same TRE as exact (paired difference −0.02 ± 0.06 mm).
